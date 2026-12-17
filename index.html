@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>收藏學習</title>
+<meta name="claude:search" content="收藏學習是一個手機網頁 app：把 IG、YouTube、Facebook 的收藏連結存在一起，自動標平台和分類，每天用 5 張學習卡決定學會了、試試看、之後再說或不需要了。還有模糊搜尋、盲盒、滑卡整理模式、成就里程碑和連續天數。外觀像一般的手機 app，下方有五個分頁，資料存在手機上。">
+<meta name="theme-color" content="#3B5BDB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="收藏學習">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F3F5F8;--card:#fff;--ink:#1F2430;--mute:#5B6270;--line:#D5D9E0;--soft:#F6F7FA;--soft2:#E6E9F0;--acc:#3B5BDB;--accSoft:#EEF1FF;--accInk:#2F48B8;--warm:#D9822B;--warmSoft:#FFF1E0;--warmInk:#A04E00;--warmTrack:#F3E6D3;--ok:#1E6B3E;--okSoft:#E7F6EC;--dark:#1F2430;--darkInk:#fff;--shadow:0 1px 3px rgba(20,30,50,.08);
+--igB:#FCE4EF;--igF:#9C1B57;--ytB:#FDE7E5;--ytF:#B3261E;--fbB:#E3ECFD;--fbF:#1C4FB8;--thB:#ECECEE;--thF:#26282C;--webB:#E2F2EF;--webF:#0B6B63}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12151B;--card:#1C2029;--ink:#E9ECF2;--mute:#A3AAB8;--line:#363C49;--soft:#242934;--soft2:#2C3240;--acc:#5470E4;--accSoft:#232C52;--accInk:#B4C3FF;--warm:#E39A4E;--warmSoft:#3A2A17;--warmInk:#F2B26B;--warmTrack:#3A3024;--ok:#7FD39C;--okSoft:#173323;--dark:#2A3142;--darkInk:#fff;--shadow:0 1px 3px rgba(0,0,0,.4);
+--igB:#4A1830;--igF:#F7A8CB;--ytB:#4A1A18;--ytF:#F6A39C;--fbB:#19294D;--fbF:#A9C3FA;--thB:#2E3036;--thF:#E3E4E8;--webB:#163330;--webF:#8FD9CF}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12151B;--card:#1C2029;--ink:#E9ECF2;--mute:#A3AAB8;--line:#363C49;--soft:#242934;--soft2:#2C3240;--acc:#5470E4;--accSoft:#232C52;--accInk:#B4C3FF;--warm:#E39A4E;--warmSoft:#3A2A17;--warmInk:#F2B26B;--warmTrack:#3A3024;--ok:#7FD39C;--okSoft:#173323;--dark:#2A3142;--darkInk:#fff;--shadow:0 1px 3px rgba(0,0,0,.4);
+--igB:#4A1830;--igF:#F7A8CB;--ytB:#4A1A18;--ytF:#F6A39C;--fbB:#19294D;--fbF:#A9C3FA;--thB:#2E3036;--thF:#E3E4E8;--webB:#163330;--webF:#8FD9CF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 'Noto Sans TC',system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1{margin:0;font-size:22px;line-height:1.25}
+h2{margin:0;font-size:16px;line-height:1.3}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(16px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+.col{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1}
+.mute{color:var(--mute);font-size:13px;line-height:1.5}
+.small{font-size:12px}
+.card{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.dash{border:1px dashed var(--line)}
+.tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;display:inline-block;flex:none;line-height:1.5}
+.t-IG{background:var(--igB);color:var(--igF)}.t-YT{background:var(--ytB);color:var(--ytF)}.t-FB{background:var(--fbB);color:var(--fbF)}.t-TH{background:var(--thB);color:var(--thF)}.t-WEB{background:var(--webB);color:var(--webF)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-size:13px;white-space:nowrap;min-height:36px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.sug{border-color:var(--acc);color:var(--accInk)}
+.chip.sm{padding:5px 10px;font-size:12px;min-height:32px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.chips::-webkit-scrollbar{display:none}
+.btn{border:0;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:700;min-height:44px;line-height:1.3}
+.btn small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.pri{background:var(--acc);color:#fff}
+.sec{background:var(--soft2);color:var(--ink)}
+.out{background:var(--card);border:1px solid var(--line)}
+.okb{background:var(--okSoft);color:var(--ok)}
+.accb{background:var(--accSoft);color:var(--accInk)}
+.link{background:none;border:0;padding:8px 0;color:var(--mute);font-size:13px;text-decoration:underline;min-height:36px}
+.back{background:none;border:0;padding:8px 0;font-size:14px;align-self:flex-start;min-height:40px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bar{height:8px;background:var(--soft2);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .3s}
+.bar.w{background:var(--warmTrack);height:6px}.bar.w>i{background:var(--warm)}
+.bar.g>i{background:var(--ok)}
+.pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pill.warm{background:var(--warmSoft);color:var(--warmInk)}
+.pill.out{background:var(--card);border:1px solid var(--line)}
+.thumb{background:var(--soft2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mute);position:relative;overflow:hidden;font-weight:700}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .dur{position:absolute;right:6px;bottom:6px;background:#1F2430;color:#fff;font-size:11px;padding:1px 5px;border-radius:4px;font-weight:500}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--mute);font-size:14px;text-align:start;width:100%;min-height:48px}
+.input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:var(--card);color:var(--ink);min-height:48px}
+.mini{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.mini::-webkit-scrollbar{display:none}
+.mini>button{flex:0 0 132px;scroll-snap-align:start;text-align:start;border:0;display:flex;flex-direction:column;gap:6px;padding:10px}
+.mini .tt{font-size:13px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.done-mark{font-size:11px;font-weight:700;color:var(--ok)}
+.li{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 0;text-align:start;min-height:44px}
+.li .tt{font-size:14px;font-weight:500;line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rowcard{display:flex;gap:10px;align-items:center;padding:12px;width:100%;border:0;text-align:start}
+.star{background:none;border:0;width:40px;height:40px;flex:none;color:var(--mute);display:flex;align-items:center;justify-content:center}
+.star.on{color:var(--warm)}
+.pts{background:var(--soft);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.pts div{font-size:14px;line-height:1.55}
+.hint{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--warmTrack);border-radius:12px;padding:10px 12px;width:100%;text-align:start}
+.ico{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.year{background:var(--dark);color:var(--darkInk);border-radius:16px;padding:16px}
+.year .mute{color:#C9CED8}
+.stat{padding:12px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.badge{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.badge span{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.badge.on span{background:var(--warmSoft);color:var(--warmInk)}
+.badge.off span{background:var(--soft2);color:var(--mute)}
+.badge small{font-size:11px;line-height:1.3}
+.badge.off small{color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--soft2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:10px;font-weight:700;background:none;min-height:42px}
+.seg button.on{background:var(--card);box-shadow:var(--shadow)}
+.note{background:var(--warmSoft);color:var(--warmInk);font-size:13px;padding:10px 12px;border-radius:10px}
+.stack{position:relative;height:280px;touch-action:none}
+.stack .behind{position:absolute;left:14px;right:14px;top:14px;bottom:0;background:var(--soft2);box-shadow:none}
+.stack .top{position:absolute;left:0;right:0;top:0;bottom:12px;display:flex;flex-direction:column;gap:8px;padding:16px;transition:transform .2s;user-select:none}
+.stack .top.drag{transition:none}
+.swipelbl{position:absolute;top:14px;right:14px;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;opacity:0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{background:none;border:0;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--mute)}
+nav button.on{color:var(--acc)}
+nav .plus{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
+.layer{position:fixed;inset:0;z-index:20;background:rgba(15,18,25,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:min(100%,480px);border-radius:20px 20px 0 0;padding:14px 16px calc(24px + env(safe-area-inset-bottom));max-height:92dvh;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line);align-self:center}
+.center{align-items:center;padding:24px}
+.pop{background:var(--card);border-radius:20px;padding:28px 20px 20px;width:min(100%,400px);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:calc(100% - 32px);display:flex;gap:12px;align-items:center}
+.toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;padding:4px}
+.empty{text-align:center;padding:20px 8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><h1>收藏學習</h1><p class="mute">正在打開…</p></div>
+<nav id="nav" aria-label="主選單"></nav>
+<div id="layer"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const KEY = 'scx-data-v1';
+const DAY = 864e5;
+const CATS = ['學習', 'AI', '美食', '旅遊', '理財', '健身', '娛樂', '其他'];
+const SRCS = { IG: 'Instagram', YT: 'YouTube', FB: 'Facebook', TH: 'Threads', WEB: '網頁' };
+const SRC_LABEL = { IG: 'IG', YT: 'YT', FB: 'FB', TH: 'Threads', WEB: '網頁' };
+const RULES = [
+  ['AI', ['ai', 'chatgpt', 'gpt', 'prompt', 'claude', 'gemini', '人工智慧', '提示詞', '提問技巧', '生成式']],
+  ['美食', ['美食', '食譜', '料理', '餐廳', '咖啡', '甜點', '小吃', '吃', '電鍋', '氣炸', '烤', '麵', '飯', '湯', '菜', '早午餐', '備餐', 'recipe', 'food', 'cook', 'cafe']],
+  ['旅遊', ['旅遊', '旅行', '景點', '行程', '路線', '住宿', '飯店', '民宿', '自由行', '日本', '京都', '東京', '大阪', '首爾', '台南', '花蓮', '墾丁', 'travel', 'trip', 'hotel']],
+  ['理財', ['理財', '投資', '存錢', '股票', '美股', '台股', 'etf', '基金', '預算', '記帳', '保險', '薪水', '信用卡', 'money', 'finance']],
+  ['健身', ['健身', '運動', '訓練', '核心', '瑜伽', '跑步', '重訓', '伸展', '減脂', '深蹲', 'workout', 'fitness', 'yoga', 'gym']],
+  ['娛樂', ['音樂', '影集', '電影', '迷因', '追劇', '動畫', '遊戲', 'lo-fi', 'lofi', 'music', 'movie', 'netflix', 'meme', '搞笑']],
+  ['學習', ['教學', '技巧', '入門', '學習', '課程', '英文', '日文', '簡報', '剪輯', '筆記', 'excel', 'notion', '設計', '程式', '讀書', 'tutorial', 'how to', 'learn']]
+];
+const SYN = { '吃': ['美食', '料理', '食譜'], '餓': ['美食', '料理'], 'prompt': ['ai', '提問', 'chatgpt'], '提示': ['ai', 'prompt'], '運動': ['健身', '訓練'], '玩': ['旅遊', '景點'], '錢': ['理財'], '影片': ['剪輯'], '投影片': ['簡報'] };
+const MOODS = [
+  { k: 'chill', label: '想放空', cats: ['娛樂', '旅遊'] },
+  { k: 'food', label: '肚子餓', cats: ['美食'] },
+  { k: 'learn', label: '想學新招', cats: ['學習', 'AI', '理財', '健身'] }
+];
+const UNIT = { learn: '張', try: '個', clean: '則', streak: '天', clearCat: '則' };
+const PRESETS = [
+  { id: 'streak7', n: '連續 7 天', cond: '連續 7 天做完當日學習卡', metric: 'streak', target: 7 },
+  { id: 'learn10', n: '學會 10 則', cond: '10 張卡按「學會了」', metric: 'learn', target: 10 },
+  { id: 'try1', n: '第一次試試看', cond: '完成 1 個「試試看」任務', metric: 'try', target: 1 },
+  { id: 'cook5', n: '做 5 道收藏的料理', cond: '美食類「試試看」完成 5 個', metric: 'try', target: 5, scope: '美食' },
+  { id: 'clean100', n: '整理 100 則', cond: '整理模式處理 100 則', metric: 'clean', target: 100 },
+  { id: 'clearCat', n: '清空一個分類', cond: '選一個分類，把還沒處理的收藏全部處理完', metric: 'clearCat', target: 0 },
+  { id: 'streak30', n: '一個月不間斷', cond: '連續 30 天', metric: 'streak', target: 30 },
+  { id: 'map5', n: '去 5 個收藏的地方', cond: '地圖打卡 5 個地點', later: true }
+];
+const NEXT = {
+  learn10: { id: 'learn30', n: '學會 30 則', metric: 'learn', target: 30 },
+  learn30: { id: 'learn100', n: '學會 100 則', metric: 'learn', target: 100 },
+  clean100: { id: 'clean300', n: '整理 300 則', metric: 'clean', target: 300 },
+  clean300: { id: 'clean1000', n: '整理 1,000 則', metric: 'clean', target: 1000 },
+  try1: { id: 'try5', n: '完成 5 個試試看', metric: 'try', target: 5 },
+  try5: { id: 'try20', n: '完成 20 個試試看', metric: 'try', target: 20 },
+  streak7: { id: 'streak30', n: '一個月不間斷', metric: 'streak', target: 30 },
+  streak30: { id: 'streak100', n: '連續 100 天', metric: 'streak', target: 100 }
+};
+const METRICS = [{ k: 'learn', label: '學會幾張' }, { k: 'try', label: '完成幾個試試看' }, { k: 'clean', label: '整理幾則' }, { k: 'streak', label: '連續幾天' }];
+const DEADLINES = [{ k: 0, label: '不設期限' }, { k: 7, label: '1 週' }, { k: 30, label: '1 個月' }, { k: 90, label: '3 個月' }];
+const ICON = {
+  home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  search: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM16 16l5 5',
+  plus: 'M12 5v14M5 12h14',
+  learn: 'M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z',
+  me: 'M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6',
+  star: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',
+  play: 'M8 5v14l11-7z',
+  check: 'M5 12l5 5 9-10',
+  flame: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2.5 2 3 4 .5-3 0-5 0-7z',
+  link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1'
+};
+const svg = (k, s = 20, fill) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}><path d="${ICON[k]}"/></svg>`;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const now = () => Date.now();
+const pad = n => String(n).padStart(2, '0');
+const dkey = (t = now()) => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const dayStart = k => new Date(k + 'T00:00').getTime();
+const dayDiff = (a, b) => Math.round((dayStart(b) - dayStart(a)) / DAY);
+const ago = t => { const n = Math.floor((now() - t) / DAY); return n <= 0 ? '今天' : n + ' 天前'; };
+const fmt = n => Number(n).toLocaleString('en-US');
+const uid = () => Math.random().toString(36).slice(2, 10) + now().toString(36).slice(-4);
+
+/* ---------- storage ---------- */
+let canStore = true;
+let S;
+function blank() {
+  return { v: 1, items: [], ev: [], ms: [], streak: { n: 0, last: '', best: 0 }, today: { day: '', ids: [], acted: [] }, first: now(), remind: '21:00', sortMode: 0, seeded: false, dismissInstall: false };
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const d = JSON.parse(raw); if (d && d.v === 1) return Object.assign(blank(), d); }
+  } catch (e) { canStore = false; }
+  return blank();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); canStore = true; } catch (e) { canStore = false; }
+}
+
+/* ---------- sample data ---------- */
+function seed(d) {
+  const t = now();
+  const mk = (o, days) => Object.assign({ id: uid(), url: '', note: '', pts: [], d: '', at: t - days * DAY - 3600e3, seen: 0, st: 'new', due: 0, archAt: 0, reason: '', pin: false, kept: 0, sample: true }, o);
+  const L = [
+    mk({ src: 'IG', t: '台南三天兩夜美食路線', cat: '旅遊', d: '1:30', pts: ['第一天：國華街小吃', '第二天：安平老街', '第三天：神農街晚上散步'], task: '把三個地點寫進下次出遊的清單' }, 1),
+    mk({ src: 'IG', t: '英文片語：開會常用的三個說法', cat: '學習', d: '3:05', pts: ['call it a day：今天到此為止', 'on the same page：想法一致', 'touch base：簡短聯絡一下'], task: '明天開會試著用一次 touch base' }, 2),
+    mk({ src: 'YT', t: '簡報排版技巧', cat: '學習', d: '8:12', pts: ['一頁只講一個重點', '字級分三層：標題、重點、說明', '先對齊邊界，再考慮裝飾'], task: '下次做簡報時，每頁只留一個重點' }, 3),
+    mk({ src: 'TH', t: '一週備餐清單', cat: '美食', pts: ['週日一次煮好三種主菜', '蔬菜分裝，每天現炒', '便當盒先冷再冰'], task: '這個週日試著備三天的午餐' }, 4),
+    mk({ src: 'YT', t: '剪輯入門', cat: '學習', d: '12:40', pts: ['先粗剪排順序，再細修', '跳切讓說話影片更緊湊', '背景音樂壓在人聲下面'], task: '把手機裡一段影片剪成 30 秒' }, 5),
+    mk({ src: 'FB', t: '理財筆記：薪水入帳先存再花', cat: '理財', d: '6:21', pts: ['薪水入帳先存再花', '緊急預備金約 6 個月生活費', '固定支出每年檢查一次'], task: '這週把所有訂閱服務列出來檢查一次' }, 6),
+    mk({ src: 'YT', t: '20 分鐘核心訓練', cat: '健身', d: '20:05', pts: ['棒式 45 秒、休息 15 秒', '動作慢比快有效', '一週三次就有感'], task: '這週做兩次 20 分鐘核心訓練' }, 9),
+    mk({ src: 'FB', t: '電鍋料理 10 道', cat: '美食', pts: ['外鍋一杯水大約蒸 20 分鐘', '肉先醃 15 分鐘再蒸', '蔬菜最後 5 分鐘再放'], task: '挑一道電鍋料理這週做一次' }, 12),
+    mk({ src: 'IG', t: 'ChatGPT 提問技巧：先給角色再給任務', cat: 'AI', pin: true, seen: t - 3 * DAY, pts: ['先說它是誰：你是一位資深編輯', '再說任務和格式', '最後給一個範例'], task: '下次問 AI 時先寫一句角色設定' }, 20),
+    mk({ src: 'IG', t: '京都楓葉景點', cat: '旅遊' }, 15),
+    mk({ src: 'FB', t: '美股 ETF 入門', cat: '理財' }, 18),
+    mk({ src: 'YT', t: 'Lo-fi 讀書音樂 1 小時', cat: '娛樂', d: '1:00:12' }, 25),
+    mk({ src: 'IG', t: 'Notion 待辦模板', cat: '學習' }, 32),
+    mk({ src: 'FB', t: '雙十一優惠整理', cat: '其他', note: '活動已經結束' }, 33),
+    mk({ src: 'YT', t: '簡報排版技巧（另一支）', cat: '學習' }, 40),
+    mk({ src: 'IG', t: '韓式泡菜作法', cat: '美食' }, 60),
+    mk({ src: 'YT', t: '新手瑜伽 15 分鐘', cat: '健身' }, 200),
+    mk({ src: 'IG', t: '手機拍美食的三個角度', cat: '美食', st: 'learned', seen: t - 5 * DAY }, 30),
+    mk({ src: 'YT', t: 'Excel 樞紐分析表 5 分鐘學會', cat: '學習', st: 'learned', seen: t - 8 * DAY }, 45)
+  ];
+  d.items = L;
+  const yest = dkey(t - DAY);
+  d.streak = { n: 6, last: yest, best: 6, sample: true };
+  d.first = t - 45 * DAY;
+  d.ev = [{ k: 'xp', n: 320, t: t - DAY, s: 1 }, { k: 'try', cat: '學習', src: 'IG', t: t - 10 * DAY, s: 1 }];
+  d.ms = [
+    { id: uid(), pid: 'learn10', n: '學會 10 則', metric: 'learn', scope: '全部', target: 10, base: 8, at: t - 20 * DAY, deadline: 0, reward: '', status: 'active', xp: 50, sample: true },
+    { id: uid(), pid: 'clean100', n: '整理 100 則', metric: 'clean', scope: '全部', target: 100, base: 96, at: t - 20 * DAY, deadline: 0, reward: '週末去看那部收藏的電影', status: 'active', xp: 50, sample: true },
+    { id: uid(), pid: 'streak7', n: '連續 7 天', metric: 'streak', scope: '全部', target: 7, base: 0, at: t - 6 * DAY, deadline: 0, reward: '', status: 'active', xp: 50, sample: true },
+    { id: uid(), pid: 'try1', n: '第一次試試看', metric: 'try', scope: '全部', target: 1, base: 0, at: t - 30 * DAY, deadline: 0, reward: '', status: 'done', doneAt: t - 10 * DAY, xp: 50, sample: true }
+  ];
+  d.cleanBase = 96;
+  d.seeded = true;
+}
+function clearSamples() {
+  S.items = S.items.filter(i => !i.sample);
+  S.ev = S.ev.filter(e => !e.s);
+  S.ms = S.ms.filter(m => !m.sample);
+  if (S.streak.sample) S.streak = { n: 0, last: '', best: 0 };
+  S.today = { day: '', ids: [], acted: [] };
+  S.seeded = false;
+  S.cleanBase = 0;
+  S.first = Math.min(...S.items.map(i => i.at), now());
+}
+function addSamples() {
+  const d = blank();
+  seed(d);
+  const ids = new Set(S.ms.map(m => m.pid));
+  S.items = S.items.concat(d.items);
+  S.ev = S.ev.concat(d.ev);
+  const active = S.ms.filter(m => m.status === 'active').length;
+  let room = 3 - active;
+  d.ms.forEach(m => { if (ids.has(m.pid)) return; if (m.status === 'active') { if (room <= 0) return; room--; } S.ms.push(m); });
+  if (!S.streak.last) S.streak = d.streak;
+  S.first = Math.min(S.first, d.first);
+  S.today = { day: '', ids: [], acted: [] };
+  S.cleanBase = (S.cleanBase || 0) + 96;
+  S.seeded = true;
+}
+
+/* ---------- link helpers ---------- */
+function detectSrc(url) {
+  let h = '';
+  try { h = new URL(url).hostname.toLowerCase(); } catch (e) { return 'WEB'; }
+  if (/(^|\.)instagram\.com$|(^|\.)instagr\.am$/.test(h)) return 'IG';
+  if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(h)) return 'YT';
+  if (/(^|\.)facebook\.com$|(^|\.)fb\.com$|(^|\.)fb\.watch$|(^|\.)fb\.me$/.test(h)) return 'FB';
+  if (/(^|\.)threads\.net$|(^|\.)threads\.com$/.test(h)) return 'TH';
+  return 'WEB';
+}
+function extractUrl(s) { const m = String(s || '').match(/https?:\/\/[^\s<>"'，。）)]+/i); return m ? m[0] : ''; }
+function ytId(url) {
+  try {
+    const u = new URL(url); const h = u.hostname;
+    if (/youtu\.be$/.test(h)) return u.pathname.slice(1).split('/')[0];
+    if (u.searchParams.get('v')) return u.searchParams.get('v');
+    const m = u.pathname.match(/\/(shorts|embed|live)\/([\w-]{6,})/); if (m) return m[2];
+  } catch (e) {}
+  return '';
+}
+function hostOf(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function guessCat(text) {
+  const t = String(text || '').toLowerCase();
+  let best = '', bestN = 0;
+  for (const [cat, words] of RULES) {
+    let n = 0; for (const w of words) if (t.includes(w)) n++;
+    if (n > bestN) { best = cat; bestN = n; }
+  }
+  return best;
+}
+function normUrl(u) { try { const x = new URL(u); x.hash = ''; ['igshid', 'igsh', 'si', 'feature', 'utm_source', 'utm_medium', 'utm_campaign', 'mibextid', 'fbclid'].forEach(p => x.searchParams.delete(p)); return (x.hostname.replace(/^(www|m)\./, '') + x.pathname.replace(/\/$/, '') + x.search).toLowerCase(); } catch (e) { return String(u).trim().toLowerCase(); } }
+function normTitle(t) { return String(t || '').replace(/[（(][^）)]*[）)]/g, '').replace(/\s+/g, '').toLowerCase(); }
+
+/* ---------- derived ---------- */
+const live = i => i.st !== 'arch';
+const byId = id => S.items.find(i => i.id === id);
+function shownStreak() { const k = dkey(); if (!S.streak.last) return 0; const d = dayDiff(S.streak.last, k); return d <= 1 ? S.streak.n : 0; }
+function weekStart() { const d = new Date(); const wd = (d.getDay() + 6) % 7; d.setHours(0, 0, 0, 0); return d.getTime() - wd * DAY; }
+function weekXp() { const ws = weekStart(); return S.ev.filter(e => e.k === 'xp' && e.t >= ws).reduce((a, e) => a + e.n, 0); }
+function addXp(n) { S.ev.push({ k: 'xp', n, t: now() }); }
+function log(k, it) { S.ev.push({ k, cat: it ? it.cat : '', src: it ? it.src : '', t: now() }); }
+function eligibleToday(i) { return i.st === 'new' || (i.st === 'later' && i.due <= now()); }
+function ensureToday() {
+  const k = dkey();
+  const t = now();
+  if (S.today.day === k) {
+    S.today.ids = S.today.ids.filter(id => byId(id));
+    if (S.today.ids.length < 5) {
+      const add = S.items.filter(i => eligibleToday(i) && !S.today.ids.includes(i.id)).sort((a, b) => a.at - b.at).slice(0, 5 - S.today.ids.length);
+      if (add.length) { S.today.ids.push(...add.map(i => i.id)); save(); }
+    }
+    return;
+  }
+  const later = S.items.filter(i => i.st === 'later' && i.due <= t).sort((a, b) => a.due - b.due);
+  const fresh = S.items.filter(i => i.st === 'new' && t - i.at <= 14 * DAY).sort((a, b) => a.at - b.at);
+  const older = S.items.filter(i => i.st === 'new' && t - i.at > 14 * DAY).sort((a, b) => b.at - a.at);
+  const pick = [];
+  for (const i of [...later, ...fresh, ...older]) { if (pick.length >= 5) break; if (!pick.includes(i.id)) pick.push(i.id); }
+  S.today = { day: k, ids: pick, acted: [] };
+  save();
+}
+function todayItems() { return S.today.ids.map(byId).filter(Boolean); }
+function pendingToday() { return S.today.ids.filter(id => !S.today.acted.includes(id) && byId(id)); }
+function unhandled(i) { return i.st === 'new' || i.st === 'later'; }
+function longUnseen() {
+  const t = now(); const today = new Set(S.today.ids);
+  return S.items.filter(i => unhandled(i) && !today.has(i.id) && t - i.at > 14 * DAY && (!i.seen || t - i.seen > 14 * DAY)).sort((a, b) => a.at - b.at);
+}
+function dupOf(i) {
+  const nu = i.url ? normUrl(i.url) : ''; const nt = normTitle(i.t);
+  return S.items.find(o => o !== i && live(o) && o.at < i.at && ((nu && o.url && normUrl(o.url) === nu) || (nt && normTitle(o.t) === nt)));
+}
+function cleanReason(i) {
+  if (dupOf(i)) return '重複';
+  if (i.note && /結束|過期/.test(i.note)) return '過期';
+  if (!i.seen && now() - i.at > 180 * DAY) return '超過半年沒點開';
+  if (!i.seen && now() - i.at > 14 * DAY) return '收藏 ' + Math.floor((now() - i.at) / DAY) + ' 天・還沒打開過';
+  return '';
+}
+function cleanQueue() {
+  const t = now();
+  const c = S.items.filter(i => unhandled(i) && (!i.kept || t - i.kept > 30 * DAY));
+  const rank = i => { const r = cleanReason(i); if (r === '重複') return 0; if (r === '過期') return 1; if (r.startsWith('超過半年')) return 2; if (r) return 3; return 4; };
+  return c.sort((a, b) => rank(a) - rank(b) || a.at - b.at);
+}
+function cleanTotal() { return S.ev.filter(e => e.k === 'clean').length + (S.cleanBase || 0); }
+function cleanToday() { const s = dayStart(dkey()); return S.ev.filter(e => e.k === 'clean' && e.t >= s).length; }
+
+/* ---------- milestones ---------- */
+function catRemaining(cat) { return S.items.filter(i => unhandled(i) && i.cat === cat).length; }
+function msValue(m) {
+  if (m.metric === 'streak') return shownStreak();
+  if (m.metric === 'clearCat') return Math.max(0, m.target - catRemaining(m.scope));
+  return m.base + S.ev.filter(e => e.k === m.metric && e.t >= m.at && (m.scope === '全部' || e.cat === m.scope)).length;
+}
+function msPct(m) { return m.target ? Math.min(100, Math.round(msValue(m) / m.target * 100)) : 100; }
+function activeMs() { return S.ms.filter(m => m.status === 'active'); }
+function msLeftText(m) {
+  const left = Math.max(0, m.target - msValue(m));
+  return '再 ' + left + ' ' + UNIT[m.metric] + '就達成「' + m.n + '」';
+}
+function nearestMs() {
+  const a = activeMs().filter(m => msValue(m) < m.target);
+  if (!a.length) return null;
+  return a.sort((x, y) => msPct(y) - msPct(x))[0];
+}
+function checkMs() {
+  for (const m of activeMs()) {
+    if (m.target > 0 && msValue(m) >= m.target) {
+      m.status = 'done'; m.doneAt = now();
+      addXp(m.xp);
+      V.celeb.push(m.id);
+    }
+  }
+}
+function overdue(m) { return m.status === 'active' && m.deadline && now() > m.deadline && msValue(m) < m.target; }
+function newMs(o) {
+  const m = Object.assign({ id: uid(), pid: '', scope: '全部', base: 0, at: now(), deadline: 0, reward: '', status: 'active', xp: 50 }, o);
+  if (m.metric === 'clearCat') { m.target = catRemaining(m.scope); }
+  S.ms.push(m);
+  return m;
+}
+function suggestName(metric, scope, n, dl) {
+  const sc = scope === '全部' ? '' : '「' + scope + '」';
+  const pre = dl ? (dl === 7 ? '一週內' : dl === 30 ? '一個月內' : '三個月內') : '';
+  if (metric === 'learn') return pre + '學會 ' + n + ' 張' + sc + '卡';
+  if (metric === 'try') return pre + '做 ' + n + ' 個' + sc + '試試看';
+  if (metric === 'clean') return pre + '整理 ' + n + ' 則' + sc + '收藏';
+  return pre + '連續 ' + n + ' 天';
+}
+function customXp(metric, n) { const v = metric === 'clean' ? n / 2 : n * 5; return Math.max(10, Math.min(100, Math.round(v / 5) * 5)); }
+
+/* ---------- streak ---------- */
+function completeDay() {
+  const k = dkey();
+  if (S.streak.last === k) return;
+  const d = S.streak.last ? dayDiff(S.streak.last, k) : 99;
+  S.streak.n = d === 1 ? S.streak.n + 1 : 1;
+  S.streak.last = k;
+  S.streak.best = Math.max(S.streak.best || 0, S.streak.n);
+  addXp(20);
+}
+
+/* ---------- view state ---------- */
+const V = { tab: 'home', filter: '全部', q: '', qSrc: '全部', mood: '', boxId: '', fb: null, single: '', sheet: null, celeb: [], msTab: 'preset', full: false, clLast: null, showArch: false, confirmWipe: false, installEvt: null, form: null, cf: null, toastT: 0 };
+const TABS = ['home', 'search', 'learn', 'me', 'clean', 'milestones'];
+
+/* ---------- actions ---------- */
+function actOn(id, kind) {
+  const it = byId(id); if (!it) return;
+  it.seen = now();
+  let title = '', text = '', good = true;
+  if (kind === 'learned') { it.st = 'learned'; log('learn', it); addXp(10); title = '學會了'; text = '這則移到「已學會」，也算進里程碑的進度。'; }
+  if (kind === 'try') { it.st = 'try'; addXp(5); title = '加到本週任務'; text = (it.task || '找時間把這則實際做一次') + '。做完在「學習」頁打勾就算完成。'; }
+  if (kind === 'later') { it.st = 'later'; it.due = now() + 3 * DAY; title = '3 天後再出現'; text = '不扣分，也不會斷掉連續天數。'; good = false; }
+  if (kind === 'drop') { it.st = 'arch'; it.archAt = now(); it.reason = '不需要'; log('clean', it); title = '封存了'; text = '不會再出現。30 天內可以在「我的」裡復原。'; good = false; }
+  let dayDone = false;
+  if (S.today.ids.includes(id) && !S.today.acted.includes(id)) {
+    S.today.acted.push(id);
+    if (!pendingToday().length) { completeDay(); dayDone = true; }
+  }
+  V.fb = { id, title, text, good, dayDone };
+  commit();
+}
+function commit() { checkMs(); save(); render(); }
+function toast(msg, undo) {
+  const el = document.getElementById('toast');
+  el.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button data-a="undo">復原</button>' : '');
+  el.style.display = 'flex';
+  clearTimeout(V.toastT);
+  V.toastT = setTimeout(() => { el.style.display = 'none'; }, undo ? 5000 : 2600);
+}
+function go(tab) { if (location.hash !== '#' + tab) location.hash = tab; else route(); }
+function route() {
+  const h = location.hash.slice(1);
+  V.tab = TABS.includes(h) ? h : 'home';
+  if (V.tab !== 'learn') { V.single = ''; }
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- views ---------- */
+function tag(src) { return `<span class="tag t-${esc(src)}">${esc(SRC_LABEL[src] || src)}</span>`; }
+function thumbInner(it, big) {
+  const id = it.src === 'YT' && it.url ? ytId(it.url) : '';
+  const img = it.thumb || (id ? 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg' : '');
+  return (img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">` : '') + (it.src === 'YT' || it.d ? svg('play', big ? 32 : 22, 1) : `<span>${esc(SRC_LABEL[it.src])}</span>`) + (it.d ? `<span class="dur">${esc(it.d)}</span>` : '');
+}
+function itemLine(it, extra) {
+  return `<button class="li" data-a="openItem" data-id="${esc(it.id)}">${tag(it.src)}<span class="grow"><span class="tt">${esc(it.t)}</span><span class="mute small" style="display:block">${esc(extra || (it.cat + '・收藏 ' + ago(it.at)))}</span></span></button>`;
+}
+function viewHome() {
+  ensureToday();
+  const items = todayItems(); const acted = S.today.acted;
+  const near = nearestMs();
+  const order = items.slice();
+  if (S.sortMode === 1) order.sort((a, b) => a.at - b.at);
+  if (S.sortMode === 2) order.sort((a, b) => CATS.indexOf(a.cat) - CATS.indexOf(b.cat));
+  const sortLabel = ['原本順序', '舊的先', '依分類'][S.sortMode];
+  const fil = i => V.filter === '全部' || i.cat === V.filter;
+  const cats = CATS.filter(c => S.items.some(i => live(i) && i.cat === c));
+  const todaySet = new Set(S.today.ids);
+  const pool = S.items.filter(i => unhandled(i) && !todaySet.has(i.id) && fil(i));
+  const groups = {};
+  pool.sort((a, b) => b.at - a.at).forEach(i => (groups[i.src] = groups[i.src] || []).push(i));
+  const keys = Object.keys(groups);
+  const seed = parseInt(dkey().replace(/-/g, ''), 10);
+  keys.sort((a, b) => ((a.charCodeAt(0) * seed) % 7) - ((b.charCodeAt(0) * seed) % 7));
+  const mix = [];
+  for (let r = 0; mix.length < 4 && r < 20; r++) for (const k of keys) { if (groups[k][r] && mix.length < 4) mix.push(groups[k][r]); }
+  const lu = longUnseen().filter(fil);
+  const luPick = lu.length ? lu[seed % lu.length] : null;
+  const tasks = S.items.filter(i => i.st === 'try');
+  const pend = pendingToday().length;
+  const rm = S.remind && pend && new Date().toTimeString().slice(0, 5) >= S.remind;
+  const showInstall = V.installEvt && !S.dismissInstall;
+  return `<div class="col">
+  <div class="row between"><h1>收藏學習</h1><div class="row" style="gap:6px"><span class="pill warm">連續 ${shownStreak()} 天</span><span class="pill out">今日 ${acted.length}/${items.length || 5}</span></div></div>
+  ${showInstall ? `<div class="card row"><span class="grow"><b style="font-size:14px">加到主畫面</b><span class="mute" style="display:block">之後從主畫面打開，也能從分享選單存連結</span></span><button class="btn pri" data-a="install">安裝</button><button class="link" data-a="noInstall" aria-label="不要安裝">不用</button></div>` : ''}
+  ${rm ? `<div class="note">到了你選的學習時間（${esc(S.remind)}），今天還有 ${pend} 張卡</div>` : ''}
+  ${near ? `<button class="hint" data-a="go" data-to="me"><span class="ico" style="background:var(--warmSoft);color:var(--warm)">${svg('star', 18, 1)}</span><span class="grow col" style="gap:6px"><b style="font-size:13px">${esc(msLeftText(near))}</b><span class="bar w"><i style="width:${msPct(near)}%"></i></span></span></button>` : ''}
+  <button class="search" data-a="go" data-to="search">${svg('search', 18)}搜尋收藏，記得什麼就打什麼</button>
+  ${cats.length ? `<div class="chips">${['全部', ...cats].map(c => `<button class="chip ${V.filter === c ? 'on' : ''}" data-a="filter" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+  <section class="col" style="gap:10px">
+    <div class="row between"><h2>今日學習卡</h2>${items.length > 1 ? `<button class="chip sm" data-a="sort">排序：${sortLabel}</button>` : ''}</div>
+    ${items.length ? `<div class="mute">左右滑動看全部，點一張直接看那張</div>
+    <div class="mini">${order.map(c => `<button class="card" data-a="learnOne" data-id="${esc(c.id)}"><span class="thumb" style="height:68px">${thumbInner(c)}</span>${tag(c.src)}<span class="tt">${esc(c.t)}</span>${acted.includes(c.id) ? `<span class="done-mark">${c.st === 'learned' ? '已學會' : c.st === 'try' ? '加到任務' : c.st === 'later' ? '之後再說' : c.st === 'arch' ? '封存了' : '看過了'}</span>` : ''}</button>`).join('')}</div>
+    <button class="btn pri" data-a="go" data-to="learn">${pend ? (acted.length ? '繼續今天的學習（還有 ' + pend + ' 張）' : '開始今天的學習（約 3 分鐘）') : '今天的卡都完成了，看看結果'}</button>`
+    : !S.items.length ? `<div class="card col" style="gap:10px"><h2>開始使用</h2>
+      <div class="mute">1. 在 IG、YouTube、FB 看到想存的內容，複製連結後按下面的＋貼上。裝到主畫面後，Android 可以直接從分享鍵存。</div>
+      <div class="mute">2. 每天這裡會出現最多 5 張學習卡，一張一張決定：學會了、試試看、之後再說、不需要了。</div>
+      <div class="mute">3. 舊收藏很多的話，到「我的」匯入 IG 收藏資料，再用整理模式慢慢清。</div>
+      <button class="btn pri" data-a="add">存第一個連結</button>
+      <div class="g2"><button class="btn sec" data-a="go" data-to="me">匯入舊收藏</button><button class="btn sec" data-a="addSamples">先用範例試試</button></div></div>`
+    : `<div class="card empty"><b>還沒有可以學的收藏</b><p class="mute">按下方的＋貼上一個連結，明天就會變成學習卡。</p><button class="btn pri" data-a="add">存一個連結</button></div>`}
+  </section>
+  ${tasks.length ? `<section class="card col" style="gap:8px"><div class="row between"><h2>本週任務</h2><span class="mute">${tasks.length} 個</span></div>${tasks.slice(0, 3).map(taskRow).join('')}${tasks.length > 3 ? `<button class="link" data-a="go" data-to="learn">看全部任務</button>` : ''}</section>` : ''}
+  ${mix.length ? `<section class="card col" style="gap:4px"><h2>混合推薦</h2><div class="mute" style="margin-bottom:4px">IG、YT、FB 的收藏穿插顯示，不會一直是同一種</div>${mix.map(m => itemLine(m)).join('')}</section>` : ''}
+  ${luPick ? `<section class="card dash col" style="gap:10px"><div><h2>好久沒看</h2><div class="mute">收藏超過 14 天沒打開的內容會重複出現，直到你決定怎麼處理${lu.length > 1 ? '・共 ' + lu.length + ' 則' : ''}</div></div>
+    <div class="row">${tag(luPick.src)}<div class="grow"><div style="font-weight:500">${esc(luPick.t)}</div><div class="mute">收藏 ${Math.floor((now() - luPick.at) / DAY)} 天・還沒打開過</div></div></div>
+    <div class="row"><button class="btn accb grow" data-a="learnOne" data-id="${esc(luPick.id)}">現在看</button><button class="btn sec grow" data-a="go" data-to="clean">去整理</button></div></section>` : ''}
+  ${S.items.some(i => i.sample) ? `<p class="mute small" style="text-align:center">現在有範例資料，可以在「我的」最下面清掉</p>` : ''}
+</div>`;
+}
+function taskRow(it) {
+  return `<div class="row" style="padding:4px 0"><button class="ico okb" style="border:1px solid var(--ok);background:none;color:var(--ok);width:36px;height:36px" data-a="taskDone" data-id="${esc(it.id)}" aria-label="完成：${esc(it.t)}"></button><span class="grow"><span style="display:block;font-size:14px;font-weight:500">${esc(it.task || it.t)}</span><span class="mute small">${tag(it.src)} ${esc(it.t)}</span></span><button class="link" data-a="taskBack" data-id="${esc(it.id)}">放回收藏</button></div>`;
+}
+function cardView(it, mode) {
+  const ids = S.today.ids; const k = ids.indexOf(it.id);
+  const fb = V.fb && V.fb.id === it.id ? V.fb : null;
+  const hasUrl = !!it.url;
+  const thumb = `<span class="thumb" style="height:150px;display:flex">${thumbInner(it, 1)}</span>`;
+  const nextLabel = mode === 'single' ? '回上一頁' : pendingToday().length ? '下一張' : '看今天的結果';
+  return `<div class="col">
+  ${mode === 'single' ? `<button class="back" data-a="back">← 返回</button>` : `<div class="row between" style="align-items:baseline"><h1 style="font-size:20px">今日學習</h1><span class="mute">第 ${k + 1}／${ids.length} 張</span></div>
+  <div class="bar"><i style="width:${Math.round(S.today.acted.length / ids.length * 100)}%"></i></div>`}
+  <article class="card col" style="gap:12px;padding:16px">
+    <div class="row" style="gap:8px">${tag(it.src)}<span class="mute">${esc(it.cat)}${it.d ? '・原片 ' + esc(it.d) : ''}・${hasUrl ? '點縮圖打開原文' : '範例資料沒有原文連結'}</span></div>
+    <div style="font-size:19px;font-weight:700;line-height:1.4">${esc(it.t)}</div>
+    ${hasUrl ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" data-a="seen" data-id="${esc(it.id)}" style="display:block;text-decoration:none">${thumb}</a><a class="btn sec" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px" href="${esc(it.url)}" target="_blank" rel="noopener" data-a="seen" data-id="${esc(it.id)}">${svg('link', 18)}打開原文（${esc(SRCS[it.src])}）</a>` : thumb}
+    ${it.pts && it.pts.length ? `<div class="pts"><b class="mute small">三行重點${it.sample ? '（範例）' : ''}</b>${it.pts.map(p => `<div>・${esc(p)}</div>`).join('')}</div>`
+      : `<div class="pts"><div>${it.note ? esc(it.note) : hasUrl ? '先打開原文看完，再回來選一個。' : '這則沒有摘要。'}</div></div>`}
+  </article>
+  ${fb ? `<div class="card col" style="gap:10px;border:2px solid ${fb.good ? 'var(--ok)' : 'var(--line)'}"><div style="font-size:16px;font-weight:700">${esc(fb.title)}</div><div class="mute">${esc(fb.text)}</div><button class="btn pri" data-a="${mode === 'single' ? 'back' : 'next'}">${nextLabel}</button></div>`
+  : `<div class="g2">
+    <button class="btn pri" data-a="act" data-k="learned" data-id="${esc(it.id)}">學會了<small>移到已學會</small></button>
+    <button class="btn okb" data-a="act" data-k="try" data-id="${esc(it.id)}">試試看<small>變成本週任務</small></button>
+    <button class="btn out" data-a="act" data-k="later" data-id="${esc(it.id)}">之後再說<small>3 天後再出現</small></button>
+    <button class="btn out" data-a="act" data-k="drop" data-id="${esc(it.id)}">不需要了<small>封存，不再出現</small></button>
+  </div>`}
+</div>`;
+}
+function viewLearn() {
+  ensureToday();
+  if (V.single) { const it = byId(V.single); if (it) return cardView(it, 'single'); V.single = ''; }
+  const tasks = S.items.filter(i => i.st === 'try');
+  const later = S.items.filter(i => i.st === 'later' && i.due > now());
+  const taskBlock = `<section class="card col" style="gap:8px"><div class="row between"><h2>本週任務</h2><span class="mute">${tasks.length} 個</span></div>${tasks.length ? tasks.map(taskRow).join('') : '<div class="mute">按「試試看」的卡會變成任務，做完在這裡打勾。</div>'}</section>
+  ${later.length ? `<section class="card col" style="gap:4px"><h2>之後再說</h2><div class="mute">時間到了會自己回到學習卡</div>${later.map(i => itemLine(i, Math.max(1, Math.ceil((i.due - now()) / DAY)) + ' 天後再出現')).join('')}</section>` : ''}`;
+  const pend = pendingToday();
+  const curId = V.fb && S.today.ids.includes(V.fb.id) ? V.fb.id : pend.includes(V.pref) ? V.pref : pend[0];
+  if (curId) return cardView(byId(curId), 'today') + '<div style="height:14px"></div>' + taskBlock;
+  const ids = S.today.ids;
+  if (!ids.length) return `<div class="col"><h1>今日學習</h1><div class="card empty"><b>今天沒有學習卡</b><p class="mute">收藏都處理完了，或還沒有收藏。存幾個連結，明天就會出現新的卡。</p><button class="btn pri" data-a="add">存一個連結</button></div>${taskBlock}</div>`;
+  const items = todayItems();
+  const learned = items.filter(i => i.st === 'learned').length;
+  return `<div class="col"><article class="card col" style="gap:16px;padding:24px 18px;align-items:center;text-align:center;margin-top:8px">
+    <span class="ico" style="width:64px;height:64px;background:var(--warmSoft);color:var(--warmInk)">${svg('flame', 32)}</span>
+    <div style="font-size:20px;font-weight:700">今天的 ${ids.length} 張完成了</div>
+    <div class="mute">收藏不只是收著，真正學起來了。明天會有新的一組。</div>
+    <div class="g3" style="width:100%">
+      <div class="pts"><b style="font-size:20px">${learned}</b><span class="mute">張學會了</span></div>
+      <div class="pts"><b style="font-size:20px">${items.filter(i => i.st === 'try' || i.st === 'done').length}</b><span class="mute">個加到任務</span></div>
+      <div class="pts"><b style="font-size:20px">${shownStreak()}</b><span class="mute">連續天數</span></div>
+    </div>
+    <button class="btn pri" style="width:100%" data-a="go" data-to="home">回首頁</button>
+  </article>${taskBlock}</div>`;
+}
+function tokens(q) {
+  const out = [];
+  q.split(/[\s，,。、！？!?：:；;「」『』（）()]+/).forEach(p => {
+    if (!p) return;
+    const parts = p.match(/[a-z0-9\-]+|[^a-z0-9\-]+/g) || [];
+    parts.forEach(s => {
+      if (/^[a-z0-9\-]+$/.test(s)) { if (s.length >= 2) out.push(s); return; }
+      if (s.length === 1) { out.push(s); return; }
+      for (let i = 0; i < s.length - 1; i++) out.push(s.slice(i, i + 2));
+    });
+  });
+  return out;
+}
+function searchItems(q, src) {
+  const qn = q.trim().toLowerCase();
+  const base = S.items.filter(i => live(i) && (src === '全部' || i.src === src));
+  if (!qn) return [];
+  let toks = tokens(qn);
+  const extra = [];
+  Object.keys(SYN).forEach(k => { if (qn.includes(k)) extra.push(...SYN[k]); });
+  const res = [];
+  for (const it of base) {
+    const hay = [it.t, it.cat, it.note, (it.pts || []).join(' '), it.task || '', SRCS[it.src], SRC_LABEL[it.src], hostOf(it.url), it.url].join(' ').toLowerCase();
+    let s = 0;
+    if (hay.includes(qn)) s += 5;
+    const hit = toks.filter(t => hay.includes(t)).length;
+    if (toks.length) s += hit / toks.length * 3;
+    s += extra.filter(t => hay.includes(t)).length * 0.8;
+    if (s >= 1.2 || (toks.length <= 2 && hit)) res.push({ it, s: s + (it.pin ? 1 : 0) });
+  }
+  return res.sort((a, b) => (b.it.pin - a.it.pin) || (b.s - a.s)).map(r => r.it);
+}
+function resultRow(it) {
+  const st = { learned: '已學會', try: '本週任務', later: '之後再說', new: '', done: '做過了' }[it.st] || '';
+  return `<div class="card rowcard"><button class="li" style="padding:0" data-a="openItem" data-id="${esc(it.id)}">${tag(it.src)}<span class="grow"><span class="tt">${esc(it.t)}</span><span class="mute small" style="display:block">${esc(it.cat)}・收藏 ${ago(it.at)}${st ? '・' + st : ''}</span></span></button><button class="star ${it.pin ? 'on' : ''}" data-a="pin" data-id="${esc(it.id)}" aria-label="${it.pin ? '取消置頂' : '置頂'}" aria-pressed="${it.pin}">${svg('star', 20, it.pin)}</button></div>`;
+}
+function viewSearch() {
+  const box = V.boxId ? byId(V.boxId) : null;
+  return `<div class="col">
+  <h1>搜尋</h1>
+  <div class="col" style="gap:6px"><label for="q" class="mute">記得什麼就打什麼，不用記標題</label>
+  <input id="q" class="input" type="search" data-in="q" value="${esc(V.q)}" placeholder="例如：那篇說 prompt 要先給角色的" autocomplete="off"></div>
+  <div class="chips">${['全部', 'IG', 'YT', 'FB', 'TH', 'WEB'].map(s => `<button class="chip ${V.qSrc === s ? 'on' : ''}" data-a="qsrc" data-v="${s}">${s === '全部' ? '全部來源' : esc(SRC_LABEL[s])}</button>`).join('')}</div>
+  <div id="results" class="col" style="gap:8px">${resultsHtml()}</div>
+  <section class="card col" style="gap:12px">
+    <div><h2>盲盒：不知道看什麼？</h2><div class="mute">選現在的心情，從收藏裡抽一則給你</div></div>
+    <div class="row">${MOODS.map(m => `<button class="chip grow ${V.mood === m.k ? 'on' : ''}" data-a="mood" data-v="${m.k}">${m.label}</button>`).join('')}</div>
+    ${box ? `<div class="pts row" style="flex-direction:row">${tag(box.src)}<span class="grow"><b style="font-size:14px;font-weight:500;display:block">${esc(box.t)}</b><span class="mute small">${esc(box.cat)}・收藏 ${ago(box.at)}</span></span><button class="chip" data-a="learnOne" data-id="${esc(box.id)}">去看</button></div><button class="link" data-a="mood" data-v="${esc(V.mood)}">再抽一次</button>` : V.mood ? '<div class="mute">這個心情還沒有收藏可以抽</div>' : ''}
+  </section>
+</div>`;
+}
+function resultsHtml() {
+  if (!V.q.trim()) {
+    const live2 = S.items.filter(i => live(i) && (V.qSrc === '全部' || i.src === V.qSrc));
+    const pinned = live2.filter(i => i.pin);
+    const recent = live2.filter(i => !i.pin).sort((a, b) => b.at - a.at).slice(0, 5);
+    return `<button class="chip" style="align-self:flex-start" data-a="example">試試：那篇說 prompt 要先給角色的</button>
+    ${pinned.length ? `<h2 style="margin-top:4px">收藏置頂</h2>${pinned.map(resultRow).join('')}` : ''}
+    <h2 style="margin-top:4px">最近收藏</h2>${recent.length ? recent.map(resultRow).join('') : '<div class="mute">還沒有收藏</div>'}`;
+  }
+  const r = searchItems(V.q, V.qSrc);
+  const g = 'https://www.google.com/search?q=' + encodeURIComponent(V.q);
+  return `<div class="mute">找到 ${r.length} 則，依字詞相近程度排序，置頂的排最上面</div>${r.slice(0, 30).map(resultRow).join('')}${r.length ? '' : '<div class="mute">找不到，換個說法試試看</div>'}<a class="link" style="align-self:flex-start" href="${esc(g)}" target="_blank" rel="noopener">到 Google 繼續搜「${esc(V.q)}」</a>`;
+}
+function viewClean() {
+  const q = cleanQueue();
+  const top = q[0];
+  const total = S.items.length + (S.cleanBase || 0);
+  const done = cleanTotal();
+  const ct = cleanToday();
+  const wk = now() - 7 * DAY;
+  const week = S.items.filter(i => i.st === 'arch' && i.archAt >= wk);
+  const reasons = {};
+  week.forEach(i => { const r = i.reason.startsWith('收藏') ? '很久沒看' : i.reason; reasons[r] = (reasons[r] || 0) + 1; });
+  return `<div class="col">
+  <div class="row between"><h1>整理模式</h1><button class="chip" data-a="go" data-to="home">先到這裡</button></div>
+  <div class="col" style="gap:6px"><div class="row between"><span class="mute">已整理 <b style="color:var(--ink)">${fmt(done)}</b>／${fmt(Math.max(total, done))}</span><span class="mute">今天 ${ct}/5</span></div><div class="bar g"><i style="width:${Math.min(100, Math.round(ct / 5 * 100))}%"></i></div></div>
+  ${top ? `<div class="stack" id="stack">${q[1] ? '<div class="card behind"></div>' : ''}<div class="card top" id="topcard" data-id="${esc(top.id)}">
+    <span class="swipelbl" id="swl"></span>
+    <div class="row">${tag(top.src)}<span class="mute">${esc(top.cat)}</span></div>
+    <div style="font-size:18px;font-weight:700;line-height:1.4">${esc(top.t)}</div>
+    <div class="mute">${esc(cleanReason(top) || '收藏 ' + ago(top.at))}</div>
+    <div class="thumb grow">${thumbInner(top, 1)}</div>
+  </div></div>
+  <div class="row between mute small"><span>← 左滑封存</span><span>↑ 上滑加入任務</span><span>右滑留下 →</span></div>
+  <div class="g3">
+    <button class="btn out" data-a="clean" data-k="arch" data-id="${esc(top.id)}">封存</button>
+    <button class="btn accb" data-a="clean" data-k="task" data-id="${esc(top.id)}">加入任務</button>
+    <button class="btn okb" data-a="clean" data-k="keep" data-id="${esc(top.id)}">留下</button>
+  </div>
+  <div class="mute" style="text-align:center">還有 ${q.length} 則待整理・可能重複、過期、很久沒看的排前面</div>`
+  : `<div class="card empty"><b>全部整理完了</b><p class="mute">新的收藏放超過 14 天沒看，會再回到這裡。</p></div>`}
+  <section class="card col" style="gap:4px"><b>這週清掉 ${week.length} 則</b><div class="mute">${week.length ? Object.entries(reasons).map(([r, n]) => esc(r) + ' ' + n).join('・') + '。封存的 30 天內都能在「我的」復原。' : '封存的東西會算在這裡，30 天內都能復原。'}</div></section>
+</div>`;
+}
+function badgeList() {
+  const learned = S.items.filter(i => i.st === 'learned').length;
+  const tries = S.ev.filter(e => e.k === 'try').length;
+  return [
+    { ch: '收', n: '第一次收藏', on: S.items.length > 0 },
+    { ch: '學', n: '第一次學會', on: learned > 0 },
+    { ch: '7', n: '連續 7 天', on: (S.streak.best || 0) >= 7 },
+    { ch: '清', n: '整理 50 則', on: cleanTotal() >= 50 },
+    { ch: '做', n: '做完 5 個試試看', on: tries >= 5 }
+  ];
+}
+function viewMe() {
+  const liveN = S.items.filter(live).length;
+  const learned = S.items.filter(i => i.st === 'learned').length;
+  const days = Math.max(1, Math.floor((now() - S.first) / DAY) + 1);
+  const act = S.ms.filter(m => m.status === 'active' || m.status === 'paused');
+  const done = S.ms.filter(m => m.status === 'done');
+  const arch = S.items.filter(i => i.st === 'arch').sort((a, b) => b.archAt - a.archAt);
+  const srcCount = {}; S.items.filter(live).forEach(i => srcCount[i.src] = (srcCount[i.src] || 0) + 1);
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  const framed = window.top !== window;
+  const msRow = m => {
+    const v = msValue(m);
+    return `<div class="col" style="gap:6px">
+      <div class="row between" style="font-size:14px"><span style="font-weight:500">${esc(m.n)}${m.status === 'paused' ? '<span class="mute">（暫停中）</span>' : ''}</span><span class="row" style="gap:2px"><span class="mute">${fmt(Math.min(v, m.target))}/${fmt(m.target)}</span>
+      ${m.status === 'active' ? `<button class="link" data-a="msPause" data-id="${esc(m.id)}">暫停</button>` : `<button class="link" data-a="msResume" data-id="${esc(m.id)}">繼續</button>`}<button class="link" data-a="msDel" data-id="${esc(m.id)}">刪除</button></span></div>
+      <div class="bar w"><i style="width:${msPct(m)}%"></i></div>
+      ${m.deadline ? `<div class="mute small">期限：${new Date(m.deadline).toLocaleDateString('zh-TW')}</div>` : ''}
+      ${m.reward ? `<div class="mute small">達成後的獎勵：${esc(m.reward)}</div>` : ''}
+      ${overdue(m) ? `<div class="note col" style="gap:8px">期限到了，沒關係，不扣分也不會斷紀錄。要延長、調低目標，還是先放著？<div class="row wrap" style="gap:6px"><button class="chip sm" data-a="msExtend" data-id="${esc(m.id)}">延長一週</button><button class="chip sm" data-a="msLower" data-id="${esc(m.id)}">調低目標</button><button class="chip sm" data-a="msPause" data-id="${esc(m.id)}">先放著</button></div></div>` : ''}
+    </div>`;
+  };
+  return `<div class="col">
+  <div class="row"><div class="ico" style="width:52px;height:52px;background:var(--acc);color:#fff;font-size:20px;font-weight:700">我</div><div><h1 style="font-size:20px">我的學習</h1><div class="mute">已使用 ${days} 天</div></div></div>
+  <div class="g2">
+    <div class="card stat"><b>${fmt(liveN)}</b><span class="mute">則收藏</span></div>
+    <div class="card stat"><b>${fmt(learned)}</b><span class="mute">則已學會</span></div>
+    <div class="card stat"><b style="color:var(--warmInk)">${shownStreak()} 天</b><span class="mute">連續學習</span></div>
+    <div class="card stat"><b>${fmt(S.ev.filter(e => e.k === 'learn' && e.t >= weekStart()).length)}</b><span class="mute">本週學會</span></div>
+  </div>
+  <section class="card col" style="gap:12px">
+    <div class="row between"><h2>成就里程碑</h2><button class="chip sm" data-a="go" data-to="milestones">＋新增</button></div>
+    <div class="mute">自己選的目標，只跟自己比。進行中 ${activeMs().length}/3</div>
+    ${act.length ? act.map(msRow).join('') : '<div class="mute">現在沒有進行中的里程碑，按「＋新增」挑一個</div>'}
+    ${done.length ? `<div style="height:1px;background:var(--line)"></div><div class="mute">已達成</div><div class="row wrap" style="gap:6px">${done.map(d => `<span class="pill warm">${esc(d.n)}</span>`).join('')}</div>` : ''}
+  </section>
+  <section class="card col" style="gap:10px"><h2>收藏來源</h2>${Object.keys(SRCS).map(k => `<div class="row">${tag(k)}<span class="grow" style="font-size:14px">${SRCS[k]}</span><span class="mute">${srcCount[k] || 0} 則</span></div>`).join('')}<div class="mute small">從各 app 的分享鍵存進來，或按＋貼上連結</div></section>
+  <section class="card row between"><div><div style="font-size:14px;font-weight:500">學習提醒</div><div class="mute">時間到了在首頁顯示，不發通知</div></div>
+    <select class="chip" data-in="remind" aria-label="提醒時間">${['', '08:00', '12:30', '18:00', '21:00', '22:30'].map(t => `<option value="${t}" ${S.remind === t ? 'selected' : ''}>${t || '不提醒'}</option>`).join('')}</select></section>
+  <button class="card row between" style="border:0;text-align:start" data-a="go" data-to="clean"><span><span style="display:block;font-size:14px;font-weight:500">整理收藏</span><span class="mute">一次滑幾則，留下、封存或加入任務</span></span><span class="chip sm">開始</span></button>
+  <section class="card col" style="gap:8px"><div class="row between"><h2>已封存</h2><button class="chip sm" data-a="toggleArch">${V.showArch ? '收起' : '看 ' + arch.length + ' 則'}</button></div>
+    ${V.showArch ? (arch.length ? arch.map(i => `<div class="row">${tag(i.src)}<span class="grow"><span style="display:block;font-size:14px">${esc(i.t)}</span><span class="mute small">${esc(i.reason || '封存')}・${Math.max(0, 30 - Math.floor((now() - i.archAt) / DAY))} 天後刪除</span></span><button class="chip sm" data-a="restore" data-id="${esc(i.id)}">復原</button></div>`).join('') : '<div class="mute">沒有封存的收藏</div>') : '<div class="mute">封存 30 天後才會真的刪除</div>'}</section>
+  <section class="card col" style="gap:8px"><h2>加到主畫面</h2>
+    ${standalone ? '<div class="mute">已經從主畫面打開了。</div>' : V.installEvt ? '<button class="btn pri" data-a="install">安裝到這支手機</button>' : ''}
+    ${framed ? '<div class="note">你現在是在 Claude 的預覽頁裡看。這裡可以完整操作，但要安裝到主畫面、出現在分享選單，需要把這個 app 放到自己的網址上。</div>' : ''}
+    <div class="mute"><b style="color:var(--ink)">Android（Chrome）：</b>右上角 ⋮ →「加到主畫面」或「安裝應用程式」。裝好後在 IG、YouTube 按分享，就會看到「收藏學習」。</div>
+    <div class="mute"><b style="color:var(--ink)">iPhone（Safari）：</b>下方分享鍵 →「加入主畫面」。iPhone 的分享選單不會出現這個 app，請複製連結後按＋貼上。</div>
+  </section>
+  <section class="card col" style="gap:10px"><h2>匯入舊收藏</h2>
+    <div class="mute">IG 的收藏可以整批匯入：到 IG 的帳號管理中心申請「下載你的資訊」，格式選 JSON。收到後在這裡選那個壓縮檔，或裡面的 saved_posts.json。</div>
+    <label class="btn sec" style="text-align:center;display:block">選 IG 資料檔<input type="file" accept=".json,.html,.zip,application/json,text/html,application/zip" data-file="import" hidden></label>
+    <button class="btn sec" data-a="toggleMany">${V.many ? '收起' : '一次貼上很多連結'}</button>
+    ${V.many ? `<label for="many" class="mute">每行一個連結，或直接貼一大段文字，裡面的連結都會抓出來</label><textarea id="many" class="input" rows="5" data-in="many" style="resize:vertical">${esc(V.manyText || '')}</textarea><button class="btn pri" data-a="importMany">匯入這些連結</button>` : ''}
+    ${V.importMsg ? `<div class="note">${esc(V.importMsg)}</div>` : ''}
+  </section>
+  <section class="card col" style="gap:10px"><h2>備份和換手機</h2>
+    <div class="mute">${canStore ? '資料只存在這支手機的瀏覽器裡，不會上傳。換手機、清除瀏覽器資料或刪掉 app 之前，先下載一份備份檔。' : '這個瀏覽器不讓網頁存資料，關掉後會重來。'}</div>
+    <div class="g2"><button class="btn sec" data-a="exportBackup">下載備份檔</button><label class="btn sec" style="text-align:center;display:block">從備份還原<input type="file" accept=".json,application/json" data-file="restore" hidden></label></div>
+    <button class="link" style="align-self:flex-start" data-a="copyBackup">下載不了的話，改成複製備份文字</button>
+    ${V.restore ? `<div class="note col" style="gap:8px">備份檔裡有 ${V.restore.items.length} 則收藏（${esc(V.restoreDate)}）。還原會取代這支手機上現在的資料。<div class="row" style="gap:8px"><button class="chip sm" data-a="doRestore">確定還原</button><button class="chip sm" data-a="noRestore">取消</button></div></div>` : ''}
+  </section>
+  <section class="card col" style="gap:8px"><h2>資料</h2>
+    <div class="row wrap" style="gap:8px">${S.items.some(i => i.sample) ? '<button class="chip" data-a="clearSamples">清除範例資料</button>' : '<button class="chip" data-a="addSamples">放入範例資料</button>'}
+    ${V.confirmWipe ? '<button class="chip" style="border-color:#B3261E;color:#B3261E" data-a="wipe">確定全部清除</button><button class="chip" data-a="noWipe">取消</button>' : '<button class="chip" data-a="askWipe">清除全部資料</button>'}</div>
+  </section>
+</div>`;
+}
+function viewMs() {
+  const full = activeMs().length >= 3;
+  const has = new Set(S.ms.filter(m => m.status !== 'done').map(m => m.pid));
+  const doneP = new Set(S.ms.filter(m => m.status === 'done').map(m => m.pid));
+  const cf = V.cf || (V.cf = { metric: 'try', scope: '美食', target: 8, dl: 30, name: '', reward: '' });
+  const sugg = suggestName(cf.metric, cf.scope, cf.target, cf.dl);
+  return `<div class="col">
+  <button class="back" data-a="go" data-to="me">← 我的</button>
+  <h1>新增成就里程碑</h1>
+  <div class="mute">同時最多 3 個進行中，現在 ${activeMs().length} 個。期限到了沒達成不扣分。</div>
+  <div class="seg"><button class="${V.msTab === 'preset' ? 'on' : ''}" data-a="msTab" data-v="preset">從預設挑</button><button class="${V.msTab === 'custom' ? 'on' : ''}" data-a="msTab" data-v="custom">自己定</button></div>
+  ${full ? '<div class="note">已經有 3 個進行中，先完成或暫停一個再加</div>' : ''}
+  ${V.msTab === 'preset' ? `<div class="col" style="gap:8px">${PRESETS.map(p => {
+    const state = p.later ? '第二版' : has.has(p.id) ? '進行中' : doneP.has(p.id) ? '已達成' : '';
+    return `<div class="card row" style="padding:12px"><div class="grow"><div style="font-size:14px;font-weight:700">${esc(p.n)}</div><div class="mute">${esc(p.cond)}</div>
+      ${p.id === 'clearCat' && V.pickCat ? `<div class="row wrap" style="gap:6px;margin-top:8px">${CATS.filter(c => catRemaining(c) > 0).map(c => `<button class="chip sm" data-a="addClear" data-v="${esc(c)}">${esc(c)}（${catRemaining(c)}）</button>`).join('') || '<span class="mute">每個分類都處理完了</span>'}</div>` : ''}</div>
+      ${state ? `<span class="mute">${state}</span>` : `<button class="chip" data-a="addPreset" data-id="${p.id}" ${full ? 'disabled' : ''}>加入</button>`}</div>`;
+  }).join('')}</div>`
+  : `<div class="card col" style="gap:16px">
+    <div class="col" style="gap:8px"><b style="font-size:13px">1. 要算什麼</b><div class="row wrap" style="gap:8px">${METRICS.map(o => `<button class="chip ${cf.metric === o.k ? 'on' : ''}" data-a="cf" data-f="metric" data-v="${o.k}">${o.label}</button>`).join('')}</div></div>
+    ${cf.metric !== 'streak' ? `<div class="col" style="gap:8px"><b style="font-size:13px">2. 只算哪一類</b><div class="row wrap" style="gap:8px">${['全部', ...CATS].map(c => `<button class="chip ${cf.scope === c ? 'on' : ''}" data-a="cf" data-f="scope" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>` : ''}
+    <div class="col" style="gap:8px"><b style="font-size:13px">${cf.metric !== 'streak' ? 3 : 2}. 目標和期限</b>
+      <div class="row" style="gap:12px"><button class="chip" style="width:44px;height:44px;padding:0;font-size:18px" data-a="cfN" data-v="-1" aria-label="減少">−</button><span style="font-size:22px;font-weight:700;min-width:40px;text-align:center">${cf.target}</span><span class="mute">${UNIT[cf.metric]}</span><button class="chip" style="width:44px;height:44px;padding:0;font-size:18px" data-a="cfN" data-v="1" aria-label="增加">＋</button></div>
+      <div class="row wrap" style="gap:8px">${DEADLINES.map(o => `<button class="chip ${cf.dl === o.k ? 'on' : ''}" data-a="cf" data-f="dl" data-v="${o.k}">${o.label}</button>`).join('')}</div></div>
+    <div class="col" style="gap:6px"><label for="mn" style="font-size:13px;font-weight:700">${cf.metric !== 'streak' ? 4 : 3}. 名字</label><input id="mn" class="input" data-in="cfName" value="${esc(cf.name)}" placeholder="${esc(sugg)}"><div class="mute">留白就用建議的名字：${esc(sugg)}</div></div>
+    <div class="col" style="gap:6px"><label for="mr" style="font-size:13px;font-weight:700">${cf.metric !== 'streak' ? 5 : 4}. 達成時給自己的獎勵（可不填）</label><input id="mr" class="input" data-in="cfReward" value="${esc(cf.reward)}" placeholder="例如：去吃那家收藏很久的甜點"></div>
+    <button class="btn pri" data-a="createMs" ${full ? 'disabled style="opacity:.5"' : ''}>建立里程碑</button>
+  </div>`}
+</div>`;
+}
+
+/* ---------- sheets ---------- */
+function saveSheet() {
+  const f = V.form;
+  const src = f.url ? detectSrc(f.url) : '';
+  const sug = guessCat([f.title, f.text, f.url].join(' '));
+  const cat = f.cat || sug || '其他';
+  const dup = f.url && S.items.find(i => live(i) && i.url && normUrl(i.url) === normUrl(f.url));
+  const yt = src === 'YT' ? ytId(f.url) : '';
+  return `<div class="layer" data-a="closeSheet" data-self="1"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+    <div class="grab"></div>
+    <div class="row between"><h2 id="sh">存到收藏學習</h2><button class="chip" data-a="closeSheet">取消</button></div>
+    ${f.fromShare ? '<div class="mute">從分享選單帶進來的，確認一下再收藏</div>' : ''}
+    <div class="col" style="gap:6px"><label for="fu" class="mute">連結</label><div class="row"><input id="fu" class="input grow" type="url" inputmode="url" data-in="fUrl" value="${esc(f.url)}" placeholder="貼上 IG、YouTube、FB 的連結" autocomplete="off"><button class="btn sec" data-a="paste">貼上</button></div></div>
+    ${f.url ? `<div class="row" style="gap:12px;align-items:flex-start"><span class="thumb" style="width:72px;height:72px;flex:none">${yt ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(yt)}/hqdefault.jpg" alt="" onerror="this.remove()">` : ''}${esc(SRC_LABEL[src])}</span>
+      <div class="col grow" style="gap:6px"><span class="row" style="gap:6px">${tag(src)}<span class="mute small">${esc(hostOf(f.url))}</span></span>
+      <label for="ft" class="mute small">標題${f.loading ? '（正在抓標題…）' : src === 'IG' || src === 'FB' || src === 'TH' ? '（這個平台抓不到標題，可以自己打）' : ''}</label>
+      <input id="ft" class="input" data-in="fTitle" value="${esc(f.title)}" placeholder="幫這則取個好認的名字"></div></div>` : ''}
+    ${dup ? `<div class="note">這個連結已經收藏過了：${esc(dup.t)}</div>` : ''}
+    <div class="col" style="gap:8px"><div class="mute">${sug ? '依標題自動建議的分類（可以改）' : '選一個分類'}</div>
+      <div class="row wrap" style="gap:8px">${CATS.map(c => `<button class="chip ${c === cat ? 'on' : ''} ${c === sug && c !== cat ? 'sug' : ''}" data-a="fCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+    <div class="col" style="gap:6px"><label for="fn" class="mute">備註（可不填，之後搜尋找得到）</label><input id="fn" class="input" data-in="fNote" value="${esc(f.note)}" placeholder="例如：媽媽說很好吃的那家"></div>
+    <button class="btn pri" data-a="saveItem" ${f.url && !dup ? '' : 'disabled style="opacity:.5"'}>收藏</button>
+  </div></div>`;
+}
+function itemSheet() {
+  const it = byId(V.sheet.id); if (!it) return '';
+  return `<div class="layer" data-a="closeSheet" data-self="1"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ish">
+    <div class="grab"></div>
+    <div class="row" style="gap:12px;align-items:flex-start"><span class="thumb" style="width:72px;height:72px;flex:none">${thumbInner(it)}</span>
+      <div class="col grow" style="gap:4px"><span class="row" style="gap:6px">${tag(it.src)}<span class="mute small">收藏 ${ago(it.at)}</span></span><h2 id="ish" style="line-height:1.4">${esc(it.t)}</h2></div></div>
+    <div class="col" style="gap:6px"><label for="it-t" class="mute">標題</label><input id="it-t" class="input" data-in="iTitle" value="${esc(it.t)}"></div>
+    <div class="col" style="gap:6px"><label for="it-n" class="mute">備註（搜尋找得到）</label><input id="it-n" class="input" data-in="iNote" value="${esc(it.note)}" placeholder="例如：重點在第 3 分鐘"></div>
+    ${it.url ? `<a class="btn sec" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px" href="${esc(it.url)}" target="_blank" rel="noopener" data-a="seen" data-id="${esc(it.id)}">${svg('link', 18)}打開原文</a>` : '<div class="mute">範例資料沒有原文連結</div>'}
+    <div class="col" style="gap:8px"><div class="mute">分類</div><div class="row wrap" style="gap:8px">${CATS.map(c => `<button class="chip ${it.cat === c ? 'on' : ''}" data-a="setCat" data-id="${esc(it.id)}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+    <div class="g2">
+      <button class="btn pri" data-a="learnOne" data-id="${esc(it.id)}">用學習卡看</button>
+      <button class="btn sec" data-a="pin" data-id="${esc(it.id)}">${it.pin ? '取消置頂' : '置頂'}</button>
+    </div>
+    ${it.st === 'arch' ? `<button class="btn out" data-a="restore" data-id="${esc(it.id)}">復原這則</button>` : `<button class="btn out" data-a="archItem" data-id="${esc(it.id)}">封存這則</button>`}
+  </div></div>`;
+}
+function celebLayer() {
+  const m = S.ms.find(x => x.id === V.celeb[0]); if (!m) { V.celeb.shift(); return ''; }
+  const nx = NEXT[m.pid];
+  const canNext = nx && !S.ms.some(x => x.pid === nx.id && x.status !== 'done') && activeMs().length < 3;
+  return `<div class="layer center"><div class="pop" role="dialog" aria-modal="true" aria-labelledby="cel">
+    <span class="ico" style="width:72px;height:72px;background:var(--warmSoft);color:var(--warm)">${svg('star', 40, 1)}</span>
+    <div style="font-size:13px;font-weight:700;color:var(--warmInk)">達成成就里程碑</div>
+    <div id="cel" style="font-size:22px;font-weight:700">${esc(m.n)}</div>
+    <div class="mute">已記到「我的」的已達成</div>
+    ${m.reward ? `<div class="pts" style="width:100%;font-size:14px">給自己的獎勵：${esc(m.reward)}</div>` : ''}
+    ${canNext ? `<button class="btn pri" style="width:100%" data-a="takeNext" data-id="${esc(m.id)}">接下一階：${esc(nx.n)}</button>` : nx && activeMs().length >= 3 ? `<div class="mute small">下一階是「${esc(nx.n)}」，等有空位再加</div>` : ''}
+    <button class="btn sec" style="width:100%" data-a="closeCeleb">太好了</button>
+  </div></div>`;
+}
+
+/* ---------- render ---------- */
+function render() {
+  const app = document.getElementById('app');
+  const views = { home: viewHome, search: viewSearch, learn: viewLearn, me: viewMe, clean: viewClean, milestones: viewMs };
+  app.innerHTML = views[V.tab]();
+  const navTab = V.tab === 'clean' ? 'home' : V.tab === 'milestones' ? 'me' : V.tab;
+  const tabs = [['home', '首頁'], ['search', '搜尋'], ['add', '收藏'], ['learn', '學習'], ['me', '我的']];
+  document.getElementById('nav').innerHTML = tabs.map(([k, l]) => k === 'add'
+    ? `<button data-a="add" aria-label="收藏一個連結"><span class="plus">${svg('plus', 24)}</span></button>`
+    : `<button class="${navTab === k ? 'on' : ''}" data-a="go" data-to="${k}" ${navTab === k ? 'aria-current="page"' : ''}>${svg(k, 22)}${l}</button>`).join('');
+  renderLayer();
+  if (V.tab === 'clean') bindSwipe();
+}
+function renderLayer() {
+  const L = document.getElementById('layer');
+  const had = L.innerHTML !== '';
+  let h = '';
+  if (V.celeb.length) h = celebLayer();
+  else if (V.sheet && V.sheet.kind === 'save') h = saveSheet();
+  else if (V.sheet && V.sheet.kind === 'item') h = itemSheet();
+  L.innerHTML = h;
+  document.body.style.overflow = h ? 'hidden' : '';
+  if (h && !had) { const f = L.querySelector('input,button'); if (f && V.sheet && V.sheet.kind === 'save' && !V.form.url) setTimeout(() => { const u = document.getElementById('fu'); if (u) u.focus(); }, 50); }
+}
+
+/* ---------- swipe ---------- */
+function bindSwipe() {
+  const c = document.getElementById('topcard'); if (!c) return;
+  const lbl = document.getElementById('swl');
+  let sx = 0, sy = 0, dx = 0, dy = 0, on = false;
+  const which = () => (dy < -80 && Math.abs(dy) > Math.abs(dx)) ? 'task' : dx > 80 ? 'keep' : dx < -80 ? 'arch' : '';
+  const names = { task: ['加入任務', 'var(--accSoft)', 'var(--accInk)'], keep: ['留下', 'var(--okSoft)', 'var(--ok)'], arch: ['封存', 'var(--soft2)', 'var(--ink)'] };
+  c.addEventListener('pointerdown', e => { on = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; c.classList.add('drag'); c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => {
+    if (!on) return; dx = e.clientX - sx; dy = e.clientY - sy;
+    c.style.transform = `translate(${dx}px,${Math.min(dy, 0)}px) rotate(${dx / 20}deg)`;
+    const w = which(); if (w) { lbl.textContent = names[w][0]; lbl.style.background = names[w][1]; lbl.style.color = names[w][2]; lbl.style.opacity = 1; } else lbl.style.opacity = 0;
+  });
+  const end = () => {
+    if (!on) return; on = false; c.classList.remove('drag');
+    const w = which();
+    if (w) { c.style.transform = `translate(${w === 'keep' ? 500 : w === 'arch' ? -500 : 0}px,${w === 'task' ? -500 : 0}px)`; setTimeout(() => doClean(c.dataset.id, w), 160); }
+    else { c.style.transform = ''; lbl.style.opacity = 0; }
+  };
+  c.addEventListener('pointerup', end);
+  c.addEventListener('pointercancel', end);
+}
+function doClean(id, kind) {
+  const it = byId(id); if (!it) return;
+  const prev = { id, st: it.st, archAt: it.archAt, reason: it.reason, kept: it.kept, seen: it.seen, evLen: S.ev.length, msDone: S.ms.filter(m => m.status === 'done').map(m => m.id) };
+  const reason = cleanReason(it);
+  if (kind === 'arch') { it.st = 'arch'; it.archAt = now(); it.reason = reason || '不需要'; }
+  if (kind === 'task') { it.st = 'try'; }
+  if (kind === 'keep') { it.kept = now(); }
+  log('clean', it);
+  V.clLast = prev;
+  commit();
+  toast({ arch: '封存了「' + it.t + '」', task: '加到本週任務', keep: '留下了' }[kind], true);
+}
+
+/* ---------- title fetch ---------- */
+async function fetchTitle(url) {
+  const f = V.form; if (!f) return;
+  const src = detectSrc(url);
+  if (src !== 'YT') return;
+  f.loading = true; renderLayer();
+  const tries = ['https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(url), 'https://noembed.com/embed?url=' + encodeURIComponent(url)];
+  for (const u of tries) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 5000);
+      const r = await fetch(u, { signal: ctl.signal }); clearTimeout(tm);
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (j && j.title && V.form === f && f.url === url) {
+        if (!f.titleEdited) f.title = String(j.title).slice(0, 200);
+        if (j.thumbnail_url) f.thumb = String(j.thumbnail_url);
+        break;
+      }
+    } catch (e) {}
+  }
+  if (V.form === f) { f.loading = false; renderLayer(); }
+}
+function openSave(pre) {
+  V.form = Object.assign({ url: '', title: '', text: '', note: '', cat: '', thumb: '', titleEdited: false, loading: false, fromShare: false }, pre || {});
+  V.sheet = { kind: 'save' };
+  renderLayer();
+  if (V.form.url) fetchTitle(V.form.url);
+}
+
+/* ---------- import & backup ---------- */
+const JUNK = /\.(css|js|png|jpe?g|gif|svg|webp|woff2?|ico|mp4)(\?|$)|cdninstagram|fbcdn|static\.|fonts\.|schema\.org|w3\.org/i;
+function parseImport(text) {
+  const out = []; const seen = new Set();
+  const push = (url, title, ts) => {
+    url = String(url).trim().replace(/&amp;/g, '&');
+    if (!/^https?:\/\//i.test(url) || JUNK.test(url)) return;
+    const n = normUrl(url); if (seen.has(n)) return; seen.add(n);
+    out.push({ url, title: title || '', at: ts ? (ts < 1e12 ? ts * 1000 : ts) : 0 });
+  };
+  let j = null; try { j = JSON.parse(text); } catch (e) {}
+  if (j && typeof j === 'object') {
+    const walk = (o, ctx, depth) => {
+      if (depth > 40) return;
+      if (Array.isArray(o)) { o.forEach(x => walk(x, ctx, depth + 1)); return; }
+      if (o && typeof o === 'object') {
+        const t = typeof o.title === 'string' && o.title ? o.title : ctx;
+        if (typeof o.href === 'string') push(o.href, t, typeof o.timestamp === 'number' ? o.timestamp : 0);
+        for (const k in o) if (k !== 'href' && k !== 'title') walk(o[k], t, depth + 1);
+        return;
+      }
+      if (typeof o === 'string' && /^https?:\/\/\S+$/i.test(o.trim())) push(o, ctx, 0);
+    };
+    walk(j, '', 0);
+  } else {
+    const re = /https?:\/\/[^\s<>"'，。）)\]]+/gi; let m;
+    while ((m = re.exec(text))) push(m[0], '', 0);
+  }
+  return out;
+}
+function importList(list) {
+  const have = new Set(S.items.filter(i => i.url).map(i => normUrl(i.url)));
+  let added = 0, skipped = 0; const t = now();
+  list.forEach((x, n) => {
+    const nu = normUrl(x.url);
+    if (have.has(nu)) { skipped++; return; }
+    have.add(nu);
+    const src = detectSrc(x.url);
+    let title = (x.title || '').trim();
+    if (title && src === 'IG' && /^[\w.]{2,30}$/.test(title)) title = '@' + title + ' 的貼文';
+    if (!title) title = SRCS[src] + (src === 'WEB' ? '：' + hostOf(x.url) : ' 的收藏');
+    S.items.push({ id: uid(), url: x.url, t: title.slice(0, 200), src, cat: guessCat(title + ' ' + x.url) || '其他', note: '', pts: [], d: '', at: x.at || t - n * 1000, seen: 0, st: 'new', due: 0, archAt: 0, reason: '', pin: false, kept: 0, thumb: '' });
+    added++;
+  });
+  return { added, skipped };
+}
+function keepData() { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {} }
+function loadScript(src) { return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+async function readImportFile(file) {
+  if (/\.zip$/i.test(file.name) || file.type === 'application/zip') {
+    if (!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+    const zip = await window.JSZip.loadAsync(await fileBuf(file));
+    const names = Object.keys(zip.files).filter(n => /\.(json|html)$/i.test(n));
+    let pick = names.filter(n => /saved/i.test(n) && !/collections?\b/i.test(n.split('/').pop().replace(/saved_/, '')));
+    if (!pick.length) pick = names.filter(n => /saved/i.test(n));
+    if (!pick.length) throw new Error('nosaved');
+    let all = [];
+    for (const n of pick) all = all.concat(parseImport(await zip.files[n].async('string')));
+    return all;
+  }
+  return parseImport(await fileText(file));
+}
+function fileBuf(f) { return f.arrayBuffer ? f.arrayBuffer() : new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsArrayBuffer(f); }); }
+function fileText(f) { return f.text ? f.text() : new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f); }); }
+function backupText() { return JSON.stringify({ app: 'scx', v: 1, exportedAt: new Date().toISOString(), data: S }); }
+
+/* ---------- handlers ---------- */
+const A = {
+  go: d => { V.fb = null; go(d.to); },
+  add: () => openSave(),
+  filter: d => { V.filter = d.v; render(); },
+  sort: () => { S.sortMode = (S.sortMode + 1) % 3; save(); render(); },
+  learnOne: d => { V.from = V.tab; V.sheet = null; V.fb = null; V.pref = ''; V.single = ''; if (pendingToday().includes(d.id)) V.pref = d.id; else V.single = d.id; go('learn'); },
+  act: d => actOn(d.id, d.k),
+  next: () => { V.fb = null; V.pref = ''; render(); window.scrollTo(0, 0); },
+  back: () => { V.fb = null; V.single = ''; go(V.from && V.from !== 'learn' ? V.from : 'home'); },
+  seen: d => { const it = byId(d.id); if (it) { it.seen = now(); save(); } return true; },
+  taskDone: d => { const it = byId(d.id); if (!it) return; it.st = 'done'; log('try', it); addXp(20); commit(); toast('做到了，算進試試看的進度'); },
+  taskBack: d => { const it = byId(d.id); if (!it) return; it.st = 'new'; commit(); },
+  qsrc: d => { V.qSrc = d.v; render(); },
+  example: () => { V.q = '那篇說 prompt 要先給角色的'; render(); },
+  mood: d => {
+    V.mood = d.v; const m = MOODS.find(x => x.k === d.v);
+    const pool = S.items.filter(i => unhandled(i) && m.cats.includes(i.cat) && i.id !== V.boxId);
+    const fresh = pool.filter(i => !i.seen);
+    const p = fresh.length ? fresh : pool;
+    V.boxId = p.length ? p[Math.floor(Math.random() * p.length)].id : (V.boxId && byId(V.boxId) && m.cats.includes(byId(V.boxId).cat) ? V.boxId : '');
+    render();
+  },
+  pin: d => { const it = byId(d.id); if (!it) return; it.pin = !it.pin; save(); render(); toast(it.pin ? '置頂了，搜尋時排最上面' : '取消置頂'); },
+  openItem: d => { V.sheet = { kind: 'item', id: d.id }; renderLayer(); },
+  closeSheet: () => { const wasItem = V.sheet && V.sheet.kind === 'item'; V.sheet = null; V.form = null; if (wasItem) { save(); render(); } else renderLayer(); },
+  setCat: d => { const it = byId(d.id); if (it) { it.cat = d.v; save(); render(); } },
+  archItem: d => { const it = byId(d.id); if (!it) return; it.st = 'arch'; it.archAt = now(); it.reason = '不需要'; log('clean', it); V.sheet = null; commit(); toast('封存了，30 天內可以復原'); },
+  fCat: d => { V.form.cat = d.v; renderLayer(); },
+  paste: async () => {
+    try {
+      const t = await navigator.clipboard.readText();
+      const u = extractUrl(t);
+      if (!u) { toast('剪貼簿裡沒有連結'); return; }
+      V.form.url = u; const rest = t.replace(u, '').trim(); if (rest && !V.form.title) V.form.title = rest.slice(0, 120);
+      renderLayer(); fetchTitle(u);
+    } catch (e) { toast('這裡不能直接讀剪貼簿，請長按輸入框貼上'); const el = document.getElementById('fu'); if (el) el.focus(); }
+  },
+  saveItem: () => {
+    const f = V.form; if (!f || !f.url) return;
+    const src = detectSrc(f.url);
+    const cat = f.cat || guessCat([f.title, f.text, f.url].join(' ')) || '其他';
+    const host = hostOf(f.url);
+    const it = { id: uid(), url: f.url, t: (f.title || '').trim() || (SRCS[src] + (src === 'WEB' ? '：' + host : ' 的收藏')), src, cat, note: f.note.trim(), pts: [], d: '', at: now(), seen: 0, st: 'new', due: 0, archAt: 0, reason: '', pin: false, kept: 0, thumb: f.thumb || '' };
+    S.items.push(it);
+    V.sheet = null; V.form = null;
+    commit();
+    keepData();
+    toast('存好了，放在「' + cat + '」');
+  },
+  undo: () => {
+    const p = V.clLast; if (!p) return; const it = byId(p.id); if (!it) return;
+    Object.assign(it, { st: p.st, archAt: p.archAt, reason: p.reason, kept: p.kept, seen: p.seen });
+    S.ev.length = p.evLen;
+    S.ms.forEach(m => { if (m.status === 'done' && !p.msDone.includes(m.id)) { m.status = 'active'; delete m.doneAt; } });
+    V.celeb = V.celeb.filter(id => p.msDone.includes(id));
+    V.clLast = null; save(); render();
+    document.getElementById('toast').style.display = 'none';
+  },
+  clean: d => doClean(d.id, d.k),
+  msTab: d => { V.msTab = d.v; render(); },
+  addPreset: d => {
+    if (activeMs().length >= 3) return;
+    const p = PRESETS.find(x => x.id === d.id); if (!p || p.later) return;
+    if (p.id === 'clearCat') { V.pickCat = !V.pickCat; render(); return; }
+    newMs({ pid: p.id, n: p.n, metric: p.metric, scope: p.scope || '全部', target: p.target, xp: 50 });
+    commit(); toast('加入了「' + p.n + '」');
+  },
+  addClear: d => {
+    if (activeMs().length >= 3) return;
+    newMs({ pid: 'clearCat', n: '清空「' + d.v + '」', metric: 'clearCat', scope: d.v, xp: 50 });
+    V.pickCat = false; commit(); toast('加入了「清空「' + d.v + '」」');
+  },
+  cf: d => { const cf = V.cf; cf[d.f] = d.f === 'dl' ? Number(d.v) : d.v; if (d.f === 'metric' && d.v === 'streak') cf.scope = '全部'; render(); },
+  cfN: d => { const cf = V.cf; const step = cf.target >= 50 ? 10 : cf.target >= 20 ? 5 : 1; cf.target = Math.max(1, Math.min(1000, cf.target + Number(d.v) * step)); render(); },
+  createMs: () => {
+    if (activeMs().length >= 3) return;
+    const cf = V.cf;
+    const n = cf.name.trim() || suggestName(cf.metric, cf.scope, cf.target, cf.dl);
+    newMs({ n, metric: cf.metric, scope: cf.metric === 'streak' ? '全部' : cf.scope, target: cf.target, deadline: cf.dl ? now() + cf.dl * DAY : 0, reward: cf.reward.trim(), xp: customXp(cf.metric, cf.target) });
+    V.cf = null; commit(); toast('建立了「' + n + '」'); go('me');
+  },
+  msPause: d => { const m = S.ms.find(x => x.id === d.id); if (m) { m.status = 'paused'; save(); render(); } },
+  msResume: d => { const m = S.ms.find(x => x.id === d.id); if (!m) return; if (activeMs().length >= 3) { toast('已經有 3 個進行中，先暫停一個'); return; } m.status = 'active'; if (m.deadline && m.deadline < now()) m.deadline = now() + 7 * DAY; commit(); },
+  msDel: d => { S.ms = S.ms.filter(x => x.id !== d.id); save(); render(); },
+  msExtend: d => { const m = S.ms.find(x => x.id === d.id); if (m) { m.deadline = Math.max(m.deadline, now()) + 7 * DAY; save(); render(); } },
+  msLower: d => { const m = S.ms.find(x => x.id === d.id); if (m) { m.target = Math.max(msValue(m) + 1, Math.ceil(m.target * 0.7)); m.deadline = now() + 7 * DAY; save(); render(); } },
+  takeNext: d => {
+    const m = S.ms.find(x => x.id === d.id); const nx = m && NEXT[m.pid];
+    if (nx && activeMs().length < 3) { newMs({ pid: nx.id, n: nx.n, metric: nx.metric, target: nx.target, xp: 50 }); toast('接著挑戰「' + nx.n + '」'); }
+    V.celeb.shift(); commit();
+  },
+  closeCeleb: () => { V.celeb.shift(); render(); },
+  toggleArch: () => { V.showArch = !V.showArch; render(); },
+  restore: d => { const it = byId(d.id); if (it) { it.st = 'new'; it.archAt = 0; it.reason = ''; save(); render(); toast('復原了'); } },
+  clearSamples: () => { clearSamples(); V.fb = null; V.single = ''; V.boxId = ''; save(); render(); toast('範例資料清掉了'); },
+  addSamples: () => { addSamples(); save(); render(); toast('放入範例資料了'); },
+  askWipe: () => { V.confirmWipe = true; render(); },
+  noWipe: () => { V.confirmWipe = false; render(); },
+  wipe: () => { S = blank(); V.confirmWipe = false; V.fb = null; V.single = ''; V.boxId = ''; save(); render(); toast('全部清除了'); },
+  install: async () => { const e = V.installEvt; if (!e) return; e.prompt(); try { await e.userChoice; } catch (x) {} V.installEvt = null; render(); },
+  noInstall: () => { S.dismissInstall = true; save(); render(); },
+  toggleMany: () => { V.many = !V.many; V.importMsg = ''; render(); },
+  importMany: () => {
+    const list = parseImport(V.manyText || '');
+    if (!list.length) { V.importMsg = '裡面沒有找到連結'; render(); return; }
+    const r = importList(list); keepData();
+    V.importMsg = '匯入 ' + r.added + ' 則' + (r.skipped ? '，' + r.skipped + ' 則已經收藏過所以略過' : '') + '。';
+    V.manyText = ''; V.many = false; commit();
+  },
+  exportBackup: () => {
+    if (window.top !== window) { A.copyBackup(); return; }
+    try {
+      const url = URL.createObjectURL(new Blob([backupText()], { type: 'application/json' }));
+      const a = document.createElement('a'); a.href = url; a.download = '收藏學習備份-' + dkey() + '.json';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('備份檔下載好了，存到雲端硬碟或傳給自己');
+    } catch (e) { toast('這裡不能下載，請改用複製備份文字'); }
+  },
+  copyBackup: async () => { try { await navigator.clipboard.writeText(backupText()); toast('備份文字複製好了，貼到記事本存起來'); } catch (e) { toast('這裡不能複製'); } },
+  doRestore: () => { S = Object.assign(blank(), V.restore); V.restore = null; V.fb = null; V.single = ''; keepData(); save(); render(); toast('還原好了'); },
+  noRestore: () => { V.restore = null; render(); }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const fn = A[el.dataset.a]; if (!fn) return;
+  if (el.tagName === 'A') { fn(el.dataset, e, el); return; }
+  if (el.dataset.self && e.target !== el) { const inner = e.target.closest('[data-a]'); if (inner !== el) return; }
+  e.preventDefault();
+  fn(el.dataset, e, el);
+});
+let qT = 0;
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.in; if (!k) return;
+  const v = e.target.value;
+  if (k === 'q') { V.q = v; clearTimeout(qT); qT = setTimeout(() => { const r = document.getElementById('results'); if (r) r.innerHTML = resultsHtml(); }, 120); }
+  if (k === 'fTitle') { V.form.title = v; V.form.titleEdited = true; }
+  if (k === 'fNote') { V.form.note = v; }
+  if (k === 'fUrl') {
+    const u = extractUrl(v) || (/^[\w.-]+\.[a-z]{2,}\//i.test(v.trim()) ? 'https://' + v.trim() : '');
+    const changed = u !== V.form.url;
+    V.form.url = u;
+    if (u && v.replace(u, '').trim() && !V.form.title) V.form.title = v.replace(u, '').trim().slice(0, 120);
+    if (changed) { const pos = e.target.selectionStart; renderLayer(); const el = document.getElementById('fu'); if (el) { el.value = v; el.focus(); try { el.setSelectionRange(pos, pos); } catch (x) {} } if (u) fetchTitle(u); }
+  }
+  if ((k === 'iTitle' || k === 'iNote') && V.sheet && V.sheet.kind === 'item') {
+    const it = byId(V.sheet.id);
+    if (it) { if (k === 'iTitle') it.t = v.trim() || it.t; else it.note = v; clearTimeout(V.editT); V.editT = setTimeout(save, 300); }
+  }
+  if (k === 'many') V.manyText = v;
+  if (k === 'cfName') V.cf.name = v;
+  if (k === 'cfReward') V.cf.reward = v;
+  if (k === 'remind') { S.remind = v; save(); toast(v ? '每天 ' + v + ' 後會在首頁提醒' : '關掉提醒了'); }
+});
+document.addEventListener('change', async e => {
+  const kind = e.target.dataset && e.target.dataset.file; if (!kind) return;
+  const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+  if (kind === 'restore') {
+    try {
+      const o = JSON.parse(await fileText(file));
+      const d = o && o.app === 'scx' ? o.data : o;
+      if (!d || d.v !== 1 || !Array.isArray(d.items)) throw new Error('bad');
+      V.restore = d; V.restoreDate = o.exportedAt ? new Date(o.exportedAt).toLocaleString('zh-TW') : '日期不明'; render();
+    } catch (x) { toast('這不是收藏學習的備份檔'); }
+    return;
+  }
+  if (kind === 'import') {
+    V.importMsg = '正在讀取 ' + file.name + '…'; render();
+    try {
+      const list = await readImportFile(file);
+      const r = importList(list); keepData();
+      V.importMsg = list.length ? '匯入 ' + r.added + ' 則' + (r.skipped ? '，' + r.skipped + ' 則已經收藏過所以略過' : '') + '。可以到整理模式慢慢清。' : '這個檔案裡沒有找到收藏的連結';
+      commit();
+    } catch (x) { V.importMsg = x && x.message === 'nosaved' ? '壓縮檔裡沒有收藏的資料，申請時要勾選「已儲存」或「收藏」' : '讀不到這個檔案，請選 IG 給的壓縮檔或 saved_posts.json'; render(); }
+  }
+});
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.in === 'remind') { S.remind = e.target.value; save(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (V.sheet || V.celeb.length)) { if (V.celeb.length) V.celeb.shift(); else { V.sheet = null; V.form = null; } render(); } });
+window.addEventListener('hashchange', route);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); V.installEvt = e; render(); });
+window.addEventListener('appinstalled', () => { V.installEvt = null; render(); });
+
+/* ---------- start ---------- */
+S = load();
+const purge = now() - 30 * DAY;
+S.items = S.items.filter(i => !(i.st === 'arch' && i.archAt && i.archAt < purge));
+save();
+const sp = new URLSearchParams(location.search);
+const sharedText = [sp.get('url'), sp.get('text'), sp.get('title')].filter(Boolean);
+if (sharedText.length) {
+  const u = extractUrl(sp.get('url') || '') || extractUrl(sp.get('text') || '') || extractUrl(sp.get('title') || '');
+  const words = [sp.get('title') || '', (sp.get('text') || '').replace(u, '')].map(s => s.replace(/https?:\/\/\S+/g, '').trim()).filter(Boolean);
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  V.tab = 'home';
+  route();
+  openSave({ url: u, title: (words[0] || '').slice(0, 120), text: words.join(' '), fromShare: true });
+} else route();
+if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+}
+</script>
+</body>
+</html>
