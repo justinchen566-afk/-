@@ -420,7 +420,7 @@ function completeDay() {
 
 /* ---------- view state ---------- */
 const V = { tab: 'home', filter: '全部', q: '', qSrc: '全部', mood: '', boxId: '', fb: null, single: '', sheet: null, celeb: [], msTab: 'preset', full: false, clLast: null, showArch: false, confirmWipe: false, installEvt: null, form: null, cf: null, toastT: 0 };
-const TABS = ['home', 'search', 'learn', 'me', 'clean', 'milestones'];
+const TABS = ['home', 'search', 'learn', 'me', 'clean', 'milestones', 'source'];
 
 /* ---------- actions ---------- */
 function actOn(id, kind) {
@@ -451,6 +451,7 @@ function go(tab) { if (location.hash !== '#' + tab) location.hash = tab; else ro
 function route() {
   const h = location.hash.slice(1);
   V.tab = TABS.includes(h) ? h : 'home';
+  if (V.tab === 'source' && !SRCS[V.srcView]) V.tab = 'me';
   if (V.tab !== 'learn') { V.single = ''; }
   render();
   window.scrollTo(0, 0);
@@ -477,6 +478,10 @@ function viewHome() {
   const fil = i => V.filter === '全部' || i.cat === V.filter;
   const cats = CATS.filter(c => S.items.some(i => live(i) && i.cat === c));
   const todaySet = new Set(S.today.ids);
+  const shown = order.filter(c => !acted.includes(c.id) && fil(c));
+  const pendAll = pendingToday().length;
+  const canMore = S.items.some(i => eligibleToday(i) && !todaySet.has(i.id));
+  const catMore = V.filter === '全部' ? [] : S.items.filter(i => unhandled(i) && i.cat === V.filter && !todaySet.has(i.id)).sort((a, b) => b.at - a.at);
   const pool = S.items.filter(i => unhandled(i) && !todaySet.has(i.id) && fil(i));
   const groups = {};
   pool.sort((a, b) => b.at - a.at).forEach(i => (groups[i.src] = groups[i.src] || []).push(i));
@@ -500,23 +505,24 @@ function viewHome() {
   ${cats.length ? `<div class="chips">${['全部', ...cats].map(c => `<button class="chip ${V.filter === c ? 'on' : ''}" data-a="filter" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
   <section class="col" style="gap:10px">
     <div class="row between"><h2>今日學習卡</h2>${items.length > 1 ? `<button class="chip sm" data-a="sort">排序：${sortLabel}</button>` : ''}</div>
-    ${items.length ? `<div class="mute">左右滑動看全部，點一張直接看那張</div>
-    <div class="mini">${order.map(c => `<button class="card" data-a="learnOne" data-id="${esc(c.id)}"><span class="thumb" style="height:68px">${thumbInner(c)}</span>${tag(c.src)}<span class="tt">${esc(c.t)}</span>${acted.includes(c.id) ? `<span class="done-mark">${c.st === 'learned' ? '已學會' : c.st === 'try' ? '加到任務' : c.st === 'later' ? '之後再說' : c.st === 'arch' ? '封存了' : '看過了'}</span>` : ''}</button>`).join('')}</div>
-    <button class="btn pri" data-a="go" data-to="learn">${pend ? (acted.length ? '繼續今天的學習（還有 ' + pend + ' 張）' : '開始今天的學習（約 3 分鐘）') : '今天的卡都完成了，看看結果'}</button>`
+    ${items.length ? (shown.length ? `<div class="mute">左右滑動看全部，點一張直接看那張</div>
+    <div class="mini">${shown.map(c => `<button class="card" data-a="learnOne" data-id="${esc(c.id)}"><span class="thumb" style="height:68px">${thumbInner(c)}</span>${tag(c.src)}<span class="tt">${esc(c.t)}</span></button>`).join('')}</div>
+    <button class="btn pri" data-a="go" data-to="learn">${acted.length ? '繼續今天的學習（還有 ' + pendAll + ' 張）' : '開始今天的學習（約 3 分鐘）'}</button>`
+      : pendAll ? `<div class="card empty"><b>今天的卡裡沒有「${esc(V.filter)}」</b><p class="mute">今天還有 ${pendAll} 張其他分類的卡。</p><button class="btn sec" data-a="filter" data-v="全部">看全部分類</button></div>`
+      : `<div class="card empty"><b>今天的 ${items.length} 張都完成了</b><p class="mute">學完的卡已經從這裡拿掉，學會的收藏在「我的」的收藏來源裡找得到。</p>${canMore ? '<button class="btn sec" data-a="moreCards">再學 5 張</button>' : ''}</div>`)
     : !S.items.length ? `<div class="card col" style="gap:10px"><h2>開始使用</h2>
       <div class="mute">1. 在 IG、YouTube、FB 看到想存的內容，複製連結後按下面的＋貼上。裝到主畫面後，Android 可以直接從分享鍵存。</div>
       <div class="mute">2. 每天這裡會出現最多 5 張學習卡，一張一張決定：學會了、試試看、之後再說、不需要了。</div>
-      <div class="mute">3. 舊收藏很多的話，到「我的」匯入 IG 收藏資料，再用整理模式慢慢清。</div>
-      <button class="btn pri" data-a="add">存第一個連結</button>
-      <div class="g2"><button class="btn sec" data-a="go" data-to="me">匯入舊收藏</button><button class="btn sec" data-a="addSamples">先用範例試試</button></div></div>`
+      <button class="btn pri" data-a="add">存第一個連結</button></div>`
     : `<div class="card empty"><b>還沒有可以學的收藏</b><p class="mute">按下方的＋貼上一個連結，明天就會變成學習卡。</p><button class="btn pri" data-a="add">存一個連結</button></div>`}
   </section>
+  ${catMore.length ? `<section class="card col" style="gap:4px"><h2>「${esc(V.filter)}」的其他收藏</h2><div class="mute" style="margin-bottom:4px">還沒處理的有 ${catMore.length} 則，點一則就能用學習卡看</div>${catMore.slice(0, 5).map(m => itemLine(m)).join('')}</section>` : ''}
   ${tasks.length ? `<section class="card col" style="gap:8px"><div class="row between"><h2>本週任務</h2><span class="mute">${tasks.length} 個</span></div>${tasks.slice(0, 3).map(taskRow).join('')}${tasks.length > 3 ? `<button class="link" data-a="go" data-to="learn">看全部任務</button>` : ''}</section>` : ''}
   ${mix.length ? `<section class="card col" style="gap:4px"><h2>混合推薦</h2><div class="mute" style="margin-bottom:4px">IG、YT、FB 的收藏穿插顯示，不會一直是同一種</div>${mix.map(m => itemLine(m)).join('')}</section>` : ''}
   ${luPick ? `<section class="card dash col" style="gap:10px"><div><h2>好久沒看</h2><div class="mute">收藏超過 14 天沒打開的內容會重複出現，直到你決定怎麼處理${lu.length > 1 ? '・共 ' + lu.length + ' 則' : ''}</div></div>
     <div class="row">${tag(luPick.src)}<div class="grow"><div style="font-weight:500">${esc(luPick.t)}</div><div class="mute">收藏 ${Math.floor((now() - luPick.at) / DAY)} 天・還沒打開過</div></div></div>
     <div class="row"><button class="btn accb grow" data-a="learnOne" data-id="${esc(luPick.id)}">現在看</button><button class="btn sec grow" data-a="go" data-to="clean">去整理</button></div></section>` : ''}
-  ${S.items.some(i => i.sample) ? `<p class="mute small" style="text-align:center">現在有範例資料，可以在「我的」最下面清掉</p>` : ''}
+  ${S.items.some(i => i.sample) ? `<div class="card row between"><span class="mute">現在有範例資料</span><button class="chip sm" data-a="clearSamples">清除範例資料</button></div>` : ''}
 </div>`;
 }
 function taskRow(it) {
@@ -714,7 +720,7 @@ function viewMe() {
     ${act.length ? act.map(msRow).join('') : '<div class="mute">現在沒有進行中的里程碑，按「＋新增」挑一個</div>'}
     ${done.length ? `<div style="height:1px;background:var(--line)"></div><div class="mute">已達成</div><div class="row wrap" style="gap:6px">${done.map(d => `<span class="pill warm">${esc(d.n)}</span>`).join('')}</div>` : ''}
   </section>
-  <section class="card col" style="gap:10px"><h2>收藏來源</h2>${Object.keys(SRCS).map(k => `<div class="row">${tag(k)}<span class="grow" style="font-size:14px">${SRCS[k]}</span><span class="mute">${srcCount[k] || 0} 則</span></div>`).join('')}<div class="mute small">從各 app 的分享鍵存進來，或按＋貼上連結</div></section>
+  <section class="card col" style="gap:10px"><h2>收藏來源</h2>${Object.keys(SRCS).map(k => `<button class="li" data-a="srcOpen" data-v="${k}">${tag(k)}<span class="grow" style="font-size:14px">${SRCS[k]}</span><span class="mute">${srcCount[k] || 0} 則 ›</span></button>`).join('')}<div class="mute small">從各 app 的分享鍵存進來，或按＋貼上連結</div></section>
   <section class="card row between"><div><div style="font-size:14px;font-weight:500">學習提醒</div><div class="mute">時間到了在首頁顯示，不發通知</div></div>
     <select class="chip" data-in="remind" aria-label="提醒時間">${['', '08:00', '12:30', '18:00', '21:00', '22:30'].map(t => `<option value="${t}" ${S.remind === t ? 'selected' : ''}>${t || '不提醒'}</option>`).join('')}</select></section>
   <button class="card row between" style="border:0;text-align:start" data-a="go" data-to="clean"><span><span style="display:block;font-size:14px;font-weight:500">整理收藏</span><span class="mute">一次滑幾則，留下、封存或加入任務</span></span><span class="chip sm">開始</span></button>
@@ -726,23 +732,23 @@ function viewMe() {
     <div class="mute"><b style="color:var(--ink)">Android（Chrome）：</b>右上角 ⋮ →「加到主畫面」或「安裝應用程式」。裝好後在 IG、YouTube 按分享，就會看到「收藏學習」。</div>
     <div class="mute"><b style="color:var(--ink)">iPhone（Safari）：</b>下方分享鍵 →「加入主畫面」。iPhone 的分享選單不會出現這個 app，請複製連結後按＋貼上。</div>
   </section>
-  <section class="card col" style="gap:10px"><h2>匯入舊收藏</h2>
-    <div class="mute">IG 的收藏可以整批匯入：到 IG 的帳號管理中心申請「下載你的資訊」，格式選 JSON。收到後在這裡選那個壓縮檔，或裡面的 saved_posts.json。</div>
-    <label class="btn sec" style="text-align:center;display:block">選 IG 資料檔<input type="file" accept=".json,.html,.zip,application/json,text/html,application/zip" data-file="import" hidden></label>
-    <button class="btn sec" data-a="toggleMany">${V.many ? '收起' : '一次貼上很多連結'}</button>
-    ${V.many ? `<label for="many" class="mute">每行一個連結，或直接貼一大段文字，裡面的連結都會抓出來</label><textarea id="many" class="input" rows="5" data-in="many" style="resize:vertical">${esc(V.manyText || '')}</textarea><button class="btn pri" data-a="importMany">匯入這些連結</button>` : ''}
-    ${V.importMsg ? `<div class="note">${esc(V.importMsg)}</div>` : ''}
-  </section>
-  <section class="card col" style="gap:10px"><h2>備份和換手機</h2>
-    <div class="mute">${canStore ? '資料只存在這支手機的瀏覽器裡，不會上傳。換手機、清除瀏覽器資料或刪掉 app 之前，先下載一份備份檔。' : '這個瀏覽器不讓網頁存資料，關掉後會重來。'}</div>
-    <div class="g2"><button class="btn sec" data-a="exportBackup">下載備份檔</button><label class="btn sec" style="text-align:center;display:block">從備份還原<input type="file" accept=".json,application/json" data-file="restore" hidden></label></div>
-    <button class="link" style="align-self:flex-start" data-a="copyBackup">下載不了的話，改成複製備份文字</button>
-    ${V.restore ? `<div class="note col" style="gap:8px">備份檔裡有 ${V.restore.items.length} 則收藏（${esc(V.restoreDate)}）。還原會取代這支手機上現在的資料。<div class="row" style="gap:8px"><button class="chip sm" data-a="doRestore">確定還原</button><button class="chip sm" data-a="noRestore">取消</button></div></div>` : ''}
-  </section>
-  <section class="card col" style="gap:8px"><h2>資料</h2>
-    <div class="row wrap" style="gap:8px">${S.items.some(i => i.sample) ? '<button class="chip" data-a="clearSamples">清除範例資料</button>' : '<button class="chip" data-a="addSamples">放入範例資料</button>'}
-    ${V.confirmWipe ? '<button class="chip" style="border-color:#B3261E;color:#B3261E" data-a="wipe">確定全部清除</button><button class="chip" data-a="noWipe">取消</button>' : '<button class="chip" data-a="askWipe">清除全部資料</button>'}</div>
-  </section>
+</div>`;
+}
+const ST_LABEL = { new: '還沒看', later: '之後再說', try: '本週任務', done: '任務做完了', learned: '已學會' };
+function viewSource() {
+  const k = V.srcView;
+  const list = S.items.filter(i => live(i) && i.src === k).sort((a, b) => b.at - a.at);
+  const f = V.srcSt || '全部';
+  const groups = [['全部', () => true], ['還沒看', i => i.st === 'new' || i.st === 'later'], ['已學會', i => i.st === 'learned'], ['任務', i => i.st === 'try' || i.st === 'done']];
+  const g = groups.find(x => x[0] === f) || groups[0];
+  const shown = list.filter(g[1]);
+  return `<div class="col">
+  <button class="back" data-a="go" data-to="me">← 我的</button>
+  <div class="row" style="gap:10px">${tag(k)}<h1>${esc(SRCS[k])} 的收藏</h1></div>
+  <div class="mute">共 ${list.length} 則。點標題看詳情，點「打開」直接到 ${esc(SRCS[k])} 看原文。</div>
+  <div class="chips">${groups.map(x => `<button class="chip ${f === x[0] ? 'on' : ''}" data-a="srcSt" data-v="${x[0]}">${x[0]}（${list.filter(x[1]).length}）</button>`).join('')}</div>
+  ${shown.length ? `<section class="card col" style="gap:2px">${shown.map(i => `<div class="row" style="gap:8px"><button class="li grow" data-a="openItem" data-id="${esc(i.id)}"><span class="grow"><span class="tt">${esc(i.t)}</span><span class="mute small" style="display:block">${esc(i.cat)}・${esc(ST_LABEL[i.st] || '')}・收藏 ${ago(i.at)}</span></span></button>${i.url ? `<a class="chip sm" style="text-decoration:none;flex:none" href="${esc(i.url)}" target="_blank" rel="noopener" data-a="seen" data-id="${esc(i.id)}">打開</a>` : ''}</div>`).join('')}</section>`
+    : `<div class="card empty"><b>${list.length ? '這一類沒有收藏' : '還沒有 ' + esc(SRCS[k]) + ' 的收藏'}</b><p class="mute">在 ${esc(SRCS[k])} 複製連結，再按下方的＋貼上就會存到這裡。</p></div>`}
 </div>`;
 }
 function viewMs() {
@@ -835,9 +841,9 @@ function celebLayer() {
 /* ---------- render ---------- */
 function render() {
   const app = document.getElementById('app');
-  const views = { home: viewHome, search: viewSearch, learn: viewLearn, me: viewMe, clean: viewClean, milestones: viewMs };
+  const views = { home: viewHome, search: viewSearch, learn: viewLearn, me: viewMe, clean: viewClean, milestones: viewMs, source: viewSource };
   app.innerHTML = views[V.tab]();
-  const navTab = V.tab === 'clean' ? 'home' : V.tab === 'milestones' ? 'me' : V.tab;
+  const navTab = V.tab === 'clean' ? 'home' : (V.tab === 'milestones' || V.tab === 'source') ? 'me' : V.tab;
   const tabs = [['home', '首頁'], ['search', '搜尋'], ['add', '收藏'], ['learn', '學習'], ['me', '我的']];
   document.getElementById('nav').innerHTML = tabs.map(([k, l]) => k === 'add'
     ? `<button data-a="add" aria-label="收藏一個連結"><span class="plus">${svg('plus', 24)}</span></button>`
@@ -992,6 +998,9 @@ const A = {
   go: d => { V.fb = null; go(d.to); },
   add: () => openSave(),
   filter: d => { V.filter = d.v; render(); },
+  moreCards: () => { const ids = new Set(S.today.ids); const add = S.items.filter(i => eligibleToday(i) && !ids.has(i.id)).sort((a, b) => a.at - b.at).slice(0, 5); if (!add.length) { toast('沒有更多可以學的收藏了'); return; } S.today.ids.push(...add.map(i => i.id)); save(); render(); },
+  srcOpen: d => { V.srcView = d.v; V.srcSt = '全部'; go('source'); },
+  srcSt: d => { V.srcSt = d.v; render(); },
   sort: () => { S.sortMode = (S.sortMode + 1) % 3; save(); render(); },
   learnOne: d => { V.from = V.tab; V.sheet = null; V.fb = null; V.pref = ''; V.single = ''; if (pendingToday().includes(d.id)) V.pref = d.id; else V.single = d.id; go('learn'); },
   act: d => actOn(d.id, d.k),
