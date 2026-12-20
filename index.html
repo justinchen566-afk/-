@@ -197,7 +197,7 @@ const uid = () => Math.random().toString(36).slice(2, 10) + now().toString(36).s
 let canStore = true;
 let S;
 function blank() {
-  return { v: 1, items: [], ev: [], ms: [], streak: { n: 0, last: '', best: 0 }, today: { day: '', ids: [], acted: [] }, first: now(), remind: '21:00', sortMode: 0, seeded: false, dismissInstall: false };
+  return { v: 1, items: [], ev: [], ms: [], streak: { n: 0, last: '', best: 0 }, today: { day: '', ids: [], acted: [] }, first: now(), remind: '21:00', sortMode: 0, seeded: false, dismissInstall: false, cats: [] };
 }
 function load() {
   try {
@@ -509,7 +509,7 @@ function viewHome() {
     <div class="mini">${shown.map(c => `<button class="card" data-a="learnOne" data-id="${esc(c.id)}"><span class="thumb" style="height:68px">${thumbInner(c)}</span>${tag(c.src)}<span class="tt">${esc(c.t)}</span></button>`).join('')}</div>
     <button class="btn pri" data-a="go" data-to="learn">${acted.length ? '繼續今天的學習（還有 ' + pendAll + ' 張）' : '開始今天的學習（約 3 分鐘）'}</button>`
       : pendAll ? `<div class="card empty"><b>今天的卡裡沒有「${esc(V.filter)}」</b><p class="mute">今天還有 ${pendAll} 張其他分類的卡。</p><button class="btn sec" data-a="filter" data-v="全部">看全部分類</button></div>`
-      : `<div class="card empty"><b>今天的 ${items.length} 張都完成了</b><p class="mute">學完的卡已經從這裡拿掉，學會的收藏在「我的」的收藏來源裡找得到。</p>${canMore ? '<button class="btn sec" data-a="moreCards">再學 5 張</button>' : ''}</div>`)
+      : `<div class="card empty"><b>今天的 ${items.length} 張都完成了</b><p class="mute">學完的卡已經從這裡拿掉。想再看的，到「學習」頁的「已學會」按「放回學習卡」。</p>${canMore ? '<button class="btn sec" data-a="moreCards">再學 5 張</button>' : ''}</div>`)
     : !S.items.length ? `<div class="card col" style="gap:10px"><h2>開始使用</h2>
       <div class="mute">1. 在 IG、YouTube、FB 看到想存的內容，複製連結後按下面的＋貼上。裝到主畫面後，Android 可以直接從分享鍵存。</div>
       <div class="mute">2. 每天這裡會出現最多 5 張學習卡，一張一張決定：學會了、試試看、之後再說、不需要了。</div>
@@ -538,7 +538,7 @@ function cardView(it, mode) {
   ${mode === 'single' ? `<button class="back" data-a="back">← 返回</button>` : `<div class="row between" style="align-items:baseline"><h1 style="font-size:20px">今日學習</h1><span class="mute">第 ${k + 1}／${ids.length} 張</span></div>
   <div class="bar"><i style="width:${Math.round(S.today.acted.length / ids.length * 100)}%"></i></div>`}
   <article class="card col" style="gap:12px;padding:16px">
-    <div class="row" style="gap:8px">${tag(it.src)}<span class="mute">${esc(it.cat)}${it.d ? '・原片 ' + esc(it.d) : ''}・${hasUrl ? '點縮圖打開原文' : '範例資料沒有原文連結'}</span></div>
+    <div class="row" style="gap:8px">${tag(it.src)}<button class="chip sm" data-a="openItem" data-id="${esc(it.id)}" aria-label="改分類或移到別處">${esc(it.cat)} ▾</button><span class="mute">${it.d ? '原片 ' + esc(it.d) + '・' : ''}・${hasUrl ? '點縮圖打開原文' : '範例資料沒有原文連結'}</span></div>
     <div style="font-size:19px;font-weight:700;line-height:1.4">${esc(it.t)}</div>
     ${hasUrl ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" data-a="seen" data-id="${esc(it.id)}" style="display:block;text-decoration:none">${thumb}</a><a class="btn sec" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px" href="${esc(it.url)}" target="_blank" rel="noopener" data-a="seen" data-id="${esc(it.id)}">${svg('link', 18)}打開原文（${esc(SRCS[it.src])}）</a>` : thumb}
     ${it.pts && it.pts.length ? `<div class="pts"><b class="mute small">三行重點${it.sample ? '（範例）' : ''}</b>${it.pts.map(p => `<div>・${esc(p)}</div>`).join('')}</div>`
@@ -558,7 +558,10 @@ function viewLearn() {
   if (V.single) { const it = byId(V.single); if (it) return cardView(it, 'single'); V.single = ''; }
   const tasks = S.items.filter(i => i.st === 'try');
   const later = S.items.filter(i => i.st === 'later' && i.due > now());
+  const learnedAll = S.items.filter(i => i.st === 'learned').sort((a, b) => (b.seen || b.at) - (a.seen || a.at));
   const taskBlock = `<section class="card col" style="gap:8px"><div class="row between"><h2>本週任務</h2><span class="mute">${tasks.length} 個</span></div>${tasks.length ? tasks.map(taskRow).join('') : '<div class="mute">按「試試看」的卡會變成任務，做完在這裡打勾。</div>'}</section>
+  ${learnedAll.length ? `<section class="card col" style="gap:8px"><div class="row between"><h2>已學會</h2><button class="chip sm" data-a="toggleLearned">${V.showLearned ? '收起' : '看 ' + learnedAll.length + ' 則'}</button></div>
+    ${V.showLearned ? learnedAll.map(i => `<div class="row" style="gap:8px">${tag(i.src)}<button class="li grow" data-a="openItem" data-id="${esc(i.id)}"><span class="grow"><span class="tt">${esc(i.t)}</span><span class="mute small" style="display:block">${esc(i.cat)}</span></span></button><button class="chip sm" style="flex:none" data-a="moveTo" data-k="new" data-id="${esc(i.id)}">放回學習卡</button></div>`).join('') : '<div class="mute">想再看一次的，可以放回今天的學習卡</div>'}</section>` : ''}
   ${later.length ? `<section class="card col" style="gap:4px"><h2>之後再說</h2><div class="mute">時間到了會自己回到學習卡</div>${later.map(i => itemLine(i, Math.max(1, Math.ceil((i.due - now()) / DAY)) + ' 天後再出現')).join('')}</section>` : ''}`;
   const pend = pendingToday();
   const curId = V.fb && S.today.ids.includes(V.fb.id) ? V.fb.id : pend.includes(V.pref) ? V.pref : pend[0];
@@ -751,6 +754,27 @@ function viewSource() {
     : `<div class="card empty"><b>${list.length ? '這一類沒有收藏' : '還沒有 ' + esc(SRCS[k]) + ' 的收藏'}</b><p class="mute">在 ${esc(SRCS[k])} 複製連結，再按下方的＋貼上就會存到這裡。</p></div>`}
 </div>`;
 }
+const PLACES = [['new', '放回學習卡'], ['later', '之後再說'], ['try', '本週任務'], ['learned', '已學會'], ['arch', '封存']];
+const PLACE_NOW = { new: '等著學', later: '之後再說', try: '本週任務', done: '任務做完了', learned: '已學會', arch: '已封存' };
+function placeOf(it) { return it.st === 'done' ? 'try' : it.st; }
+function moveTo(it, k) {
+  if (!it) return;
+  const was = it.st;
+  if (k === 'new') {
+    it.st = 'new'; it.due = 0; it.archAt = 0; it.reason = '';
+    ensureToday();
+    S.today.acted = S.today.acted.filter(x => x !== it.id);
+    if (!S.today.ids.includes(it.id)) S.today.ids.push(it.id);
+  } else {
+    if (S.today.ids.includes(it.id) && !S.today.acted.includes(it.id)) S.today.ids = S.today.ids.filter(x => x !== it.id);
+    if (k === 'later') { it.st = 'later'; it.due = now() + 3 * DAY; }
+    if (k === 'try') it.st = 'try';
+    if (k === 'learned') { it.st = 'learned'; if (was !== 'learned') log('learn', it); }
+    if (k === 'arch') { it.st = 'arch'; it.archAt = now(); it.reason = '不需要'; if (was !== 'arch') log('clean', it); }
+  }
+  save();
+  checkMs && checkMs();
+}
 function viewMs() {
   const full = activeMs().length >= 3;
   const has = new Set(S.ms.filter(m => m.status !== 'done').map(m => m.pid));
@@ -815,12 +839,13 @@ function itemSheet() {
     <div class="col" style="gap:6px"><label for="it-t" class="mute">標題</label><input id="it-t" class="input" data-in="iTitle" value="${esc(it.t)}"></div>
     <div class="col" style="gap:6px"><label for="it-n" class="mute">備註（搜尋找得到）</label><input id="it-n" class="input" data-in="iNote" value="${esc(it.note)}" placeholder="例如：重點在第 3 分鐘"></div>
     ${it.url ? `<a class="btn sec" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px" href="${esc(it.url)}" target="_blank" rel="noopener" data-a="seen" data-id="${esc(it.id)}">${svg('link', 18)}打開原文</a>` : '<div class="mute">範例資料沒有原文連結</div>'}
-    <div class="col" style="gap:8px"><div class="mute">分類</div><div class="row wrap" style="gap:8px">${CATS.map(c => `<button class="chip ${it.cat === c ? 'on' : ''}" data-a="setCat" data-id="${esc(it.id)}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+    <div class="col" style="gap:8px"><div class="mute">放在哪裡（現在：${esc(PLACE_NOW[it.st] || '')}）</div><div class="row wrap" style="gap:8px">${PLACES.map(([k, l]) => `<button class="chip ${placeOf(it) === k ? 'on' : ''}" data-a="moveTo" data-k="${k}" data-id="${esc(it.id)}">${l}</button>`).join('')}</div></div>
+    <div class="col" style="gap:8px"><div class="mute">分類</div><div class="row wrap" style="gap:8px">${CATS.map(c => `<button class="chip ${it.cat === c ? 'on' : ''}" data-a="setCat" data-id="${esc(it.id)}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}<button class="chip" data-a="toggleNewCat">＋新分類</button></div>
+      ${V.newCatOpen ? `<div class="row" style="gap:8px"><input id="nc" class="input grow" data-in="newCat" maxlength="8" placeholder="例如：攝影" aria-label="新分類名稱" value="${esc(V.newCat || '')}"><button class="btn pri" style="flex:none" data-a="addCat" data-id="${esc(it.id)}">加入</button></div>` : ''}</div>
     <div class="g2">
       <button class="btn pri" data-a="learnOne" data-id="${esc(it.id)}">用學習卡看</button>
       <button class="btn sec" data-a="pin" data-id="${esc(it.id)}">${it.pin ? '取消置頂' : '置頂'}</button>
     </div>
-    ${it.st === 'arch' ? `<button class="btn out" data-a="restore" data-id="${esc(it.id)}">復原這則</button>` : `<button class="btn out" data-a="archItem" data-id="${esc(it.id)}">封存這則</button>`}
   </div></div>`;
 }
 function celebLayer() {
@@ -1022,7 +1047,11 @@ const A = {
   pin: d => { const it = byId(d.id); if (!it) return; it.pin = !it.pin; save(); render(); toast(it.pin ? '置頂了，搜尋時排最上面' : '取消置頂'); },
   openItem: d => { V.sheet = { kind: 'item', id: d.id }; renderLayer(); },
   closeSheet: () => { const wasItem = V.sheet && V.sheet.kind === 'item'; V.sheet = null; V.form = null; if (wasItem) { save(); render(); } else renderLayer(); },
-  setCat: d => { const it = byId(d.id); if (it) { it.cat = d.v; save(); render(); } },
+  setCat: d => { const it = byId(d.id); if (it) { it.cat = d.v; save(); render(); toast('改到「' + d.v + '」了'); } },
+  moveTo: d => { const it = byId(d.id); if (!it) return; moveTo(it, d.k); render(); toast({ new: '放回今天的學習卡了', later: '3 天後會再出現', try: '加到本週任務了', learned: '移到已學會了', arch: '封存了，30 天內可以復原' }[d.k]); },
+  toggleLearned: () => { V.showLearned = !V.showLearned; render(); },
+  toggleNewCat: () => { V.newCatOpen = !V.newCatOpen; renderLayer(); const el = document.getElementById('nc'); if (el) el.focus(); },
+  addCat: d => { const c = (V.newCat || '').trim().replace(/[<>"'&]/g, '').slice(0, 8); if (!c) { toast('先打分類名稱'); return; } addCatName(c); S.cats = S.cats || []; if (!S.cats.includes(c) && !['學習', 'AI', '美食', '旅遊', '理財', '健身', '娛樂', '其他'].includes(c)) S.cats.push(c); const it = byId(d.id); if (it) it.cat = c; V.newCat = ''; V.newCatOpen = false; save(); render(); toast('加了新分類「' + c + '」'); },
   archItem: d => { const it = byId(d.id); if (!it) return; it.st = 'arch'; it.archAt = now(); it.reason = '不需要'; log('clean', it); V.sheet = null; commit(); toast('封存了，30 天內可以復原'); },
   fCat: d => { V.form.cat = d.v; renderLayer(); },
   paste: async () => {
@@ -1134,6 +1163,7 @@ document.addEventListener('input', e => {
   if (k === 'q') { V.q = v; clearTimeout(qT); qT = setTimeout(() => { const r = document.getElementById('results'); if (r) r.innerHTML = resultsHtml(); }, 120); }
   if (k === 'fTitle') { V.form.title = v; V.form.titleEdited = true; }
   if (k === 'fNote') { V.form.note = v; }
+  if (k === 'newCat') { V.newCat = v; }
   if (k === 'fUrl') {
     const u = extractUrl(v) || (/^[\w.-]+\.[a-z]{2,}\//i.test(v.trim()) ? 'https://' + v.trim() : '');
     const changed = u !== V.form.url;
@@ -1180,6 +1210,8 @@ window.addEventListener('appinstalled', () => { V.installEvt = null; render(); }
 
 /* ---------- start ---------- */
 S = load();
+function addCatName(c) { if (c && !CATS.includes(c)) CATS.splice(CATS.length - 1, 0, c); }
+(S.cats || []).forEach(addCatName);
 const purge = now() - 30 * DAY;
 S.items = S.items.filter(i => !(i.st === 'arch' && i.archAt && i.archAt < purge));
 save();
