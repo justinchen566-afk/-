@@ -1148,11 +1148,14 @@ const A = {
   doRestore: () => { S = Object.assign(blank(), V.restore); V.restore = null; V.fb = null; V.single = ''; keepData(); save(); render(); toast('還原好了'); },
   noRestore: () => { V.restore = null; render(); }
 };
+let downT = null;
+document.addEventListener('pointerdown', e => { downT = e.target; }, true);
+document.addEventListener('mousedown', e => { downT = e.target; }, true);
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const fn = A[el.dataset.a]; if (!fn) return;
   if (el.tagName === 'A') { fn(el.dataset, e, el); return; }
-  if (el.dataset.self && e.target !== el) { const inner = e.target.closest('[data-a]'); if (inner !== el) return; }
+  if (el.dataset.self && (e.target !== el || downT !== el)) return;
   e.preventDefault();
   fn(el.dataset, e, el);
 });
